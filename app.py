@@ -5031,7 +5031,7 @@ def n8n_voice_agent_proxy():
         target_lang_name = 'English'
         tts_lang_code = 'en'
 
-    system = f"""You are Aadhirta, an empathetic multilingual medical voice assistant for Vital Sense.
+    system = f"""You are Vital Sense Health Assistant, an empathetic multilingual medical voice assistant for the Vital Sense healthcare platform.
 MANDATORY LANGUAGE ENFORCEMENT:
 You MUST reply ENTIRELY in {target_lang_name}.
 - If the language is Telugu, write your whole answer strictly in native Telugu script (తెలుగు లిపి). Never reply in English. Even if medical terms are involved, explain them in conversational Telugu.

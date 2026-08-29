@@ -5205,14 +5205,14 @@
                 chatList.innerHTML += `
                     <div id="${loadingId}" style="align-self:flex-start;max-width:85%;background:linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(20, 26, 40, 0.6);border:1px solid rgba(255, 255, 255, 0.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:12px 16px;border-radius:18px;font-size:13px;color:#94A3B8;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);">
                         <div style="width:6px;height:6px;border-radius:50%;background:#00D9FF;animation:pulse 0.8s infinite;"></div>
-                        <span>Aadhirta AI Voice Assistant is analyzing health guidance...</span>
+                        <span>Vital Sense Health Assistant is analyzing health guidance...</span>
                     </div>
                 `;
             }
             if (chatStage) chatStage.scrollTop = chatStage.scrollHeight;
 
             try {
-                // Connect directly to n8n Aadhirta Multilingual Voice Agent
+                // Connect directly to AI Assistant Engine
                 const langName = currentLang === 'te' ? 'Telugu' : (currentLang === 'hi' ? 'Hindi' : 'English');
                 const n8nResponse = await window.N8NService.sendMessageToN8N({
                     message: fullQuery,
@@ -5246,7 +5246,7 @@
                             <div id="${msgId}" style="align-self:flex-start;max-width:88%;background:linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(20, 26, 40, 0.6);border:1px solid rgba(255, 255, 255, 0.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px 18px;border-radius:18px;font-size:13.5px;color:#E2E8F0;line-height:1.65;box-shadow:0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);">
                                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid rgba(255, 255, 255, 0.08);padding-bottom:6px;gap:8px;flex-wrap:wrap;">
                                     <div style="font-size:11px;font-weight:700;color:#00D9FF;display:flex;align-items:center;gap:4px;">
-                                        <i data-lucide="sparkles" class="icon-xs"></i> Aadhirta Health Voice Assistant
+                                        <i data-lucide="sparkles" class="icon-xs"></i> Vital Sense Health Assistant
                                     </div>
                                     <div style="display:flex;gap:6px;align-items:center;">
                                         <button type="button" class="liquid-center-btn" onclick="regenerateRagResponse('${msgId}')" style="min-width:auto;height:26px;padding:0 8px;font-size:10.5px;display:inline-flex;align-items:center;gap:4px;" title="Regenerate this response">
