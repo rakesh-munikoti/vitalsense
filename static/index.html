@@ -905,10 +905,11 @@
             flex-direction: column;
             justify-content: flex-end;
             align-items: center;
-            min-height: calc(80vh - 80px);
-            max-height: calc(84vh - 70px);
+            height: calc(88vh - 65px);
+            min-height: 560px;
+            max-height: 860px;
             width: 100%;
-            padding: 20px 24px 32px;
+            padding: 16px 20px 20px;
             box-sizing: border-box;
             overflow: hidden;
             position: relative;
@@ -961,22 +962,27 @@
         .ai-chat-stage {
             width: 100%;
             max-width: 860px;
+            height: 100%;
+            max-height: 100%;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            justify-content: flex-end;
+            gap: 10px;
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
             z-index: 10;
             margin: 0 auto;
+            overflow: hidden;
+            box-sizing: border-box;
         }
 
         #userRagChatHistory {
             display: none;
             flex-direction: column;
-            gap: 12px;
-            padding: 16px 18px;
-            border-radius: 24px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 100%), rgba(10, 14, 24, 0.6);
+            gap: 10px;
+            padding: 14px 16px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 100%), rgba(10, 14, 24, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(24px) saturate(180%);
             -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -984,9 +990,12 @@
                 0 20px 50px rgba(0, 0, 0, 0.5),
                 inset 0 1px 1.2px rgba(255, 255, 255, 0.35),
                 inset 0 -1px 2px rgba(0, 0, 0, 0.45);
-            max-height: clamp(200px, 46vh, 380px);
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
+            overflow-x: hidden;
             animation: fadeInChatStage 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            box-sizing: border-box;
         }
 
         @keyframes fadeInChatStage {
@@ -1001,8 +1010,153 @@
             }
         }
 
+        /* In-Chat Conversational MCQ Booking Styles */
+        /* In-Chat Conversational MCQ Booking Styles (Aligned with Chat Theme) */
+        .chat-option-card {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%), rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px 14px;
+            text-align: left;
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: inherit;
+            box-sizing: border-box;
+            backdrop-filter: blur(12px);
+        }
+
+        .chat-option-card:hover {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.16) 0%, rgba(2, 132, 199, 0.22) 100%), rgba(18, 28, 50, 0.8);
+            border-color: rgba(0, 217, 255, 0.6);
+            box-shadow: 0 6px 16px rgba(0, 217, 255, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            transform: translateY(-1.5px);
+        }
+
+        .chat-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 9999px;
+            padding: 6px 14px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #E2E8F0;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: inherit;
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-pill-btn:hover {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2) 0%, rgba(2, 132, 199, 0.3) 100%), rgba(20, 30, 55, 0.8);
+            border-color: #00D9FF;
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0, 217, 255, 0.25);
+            transform: translateY(-1.5px);
+        }
+
+        .chat-slot-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #34D399;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+
+        .chat-slot-pill:hover {
+            background: rgba(16, 185, 129, 0.25);
+            border-color: #34D399;
+            color: #FFFFFF;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+            transform: scale(1.04);
+        }
+
+        .chat-date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 5px 11px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #CBD5E1;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+
+        .chat-date-pill.active, .chat-date-pill:hover {
+            background: rgba(0, 217, 255, 0.15);
+            border-color: #00D9FF;
+            color: #00D9FF;
+            font-weight: 700;
+        }
+
+        .chat-date-input {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            padding: 4px 8px;
+            color: #FFFFFF;
+            font-size: 11.5px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .chat-date-input:focus {
+            border-color: #00D9FF;
+        }
+
+        .chat-reason-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            padding: 8px 12px;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .chat-reason-input:focus {
+            border-color: #00D9FF;
+            box-shadow: 0 0 12px rgba(0, 217, 255, 0.25);
+        }
+
+        .chat-booking-step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #00D9FF;
+            background: rgba(0, 217, 255, 0.12);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            padding: 2px 10px;
+            border-radius: 9999px;
+        }
+
         .ai-prompt-container {
             width: 100%;
+            flex-shrink: 0;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%), rgba(10, 14, 26, 0.65);
             backdrop-filter: blur(24px) saturate(180%);
             -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -1697,6 +1851,22 @@
                                 👋 Hello! Ask me about your prescribed medications, intake schedules, or symptoms in
                                 <strong>English</strong>, <strong>Telugu (తెలుగు)</strong>, or <strong>Hindi
                                     (हिन्दी)</strong>.
+                            </div>
+
+                            <!-- Quick Action Chips (Including In-Chat Appointment Booking) -->
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+                                <button type="button" class="liquid-center-btn" onclick="startInChatAppointmentBooking()"
+                                    style="height: 28px; padding: 0 12px; font-size: 11px; font-weight: 700; color: #00D9FF; border-color: rgba(0,217,255,0.35); background: rgba(0,217,255,0.08);">
+                                    <i data-lucide="calendar" class="icon-xs"></i> <span data-i18n="chat_booking_quick_chip">📅 Book Doctor Consultation</span>
+                                </button>
+                                <button type="button" class="liquid-center-btn" onclick="showSection('user-prescription')"
+                                    style="height: 28px; padding: 0 12px; font-size: 11px; font-weight: 600; color: #38BDF8;">
+                                    <i data-lucide="pill" class="icon-xs"></i> <span data-i18n="nav_prescription">Prescription</span>
+                                </button>
+                                <button type="button" class="liquid-center-btn" onclick="showSection('user-hospitals')"
+                                    style="height: 28px; padding: 0 12px; font-size: 11px; font-weight: 600; color: #34D399;">
+                                    <i data-lucide="map-pin" class="icon-xs"></i> <span data-i18n="nav_nearby_hospitals">Find Nearby Hospitals</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -3444,7 +3614,21 @@
                 'voice_guide_btn': 'Voice Guide',
                 'speak_symptoms': 'Speak Symptoms',
                 'listening_symptoms': 'Listening...',
-                'listen_token_audio': 'Listen Token Details'
+                'listen_token_audio': 'Listen Token Details',
+                'chat_booking_quick_chip': '📅 Book Doctor Consultation',
+                'chat_booking_hosp_step': '🏥 Step 1 of 4: Select Approved Hospital',
+                'chat_booking_hosp_prompt': 'Please choose an approved hospital from the options below:',
+                'chat_booking_dept_step': '🩺 Step 2 of 4: Select Clinical Department',
+                'chat_booking_dept_prompt': 'Choose the medical specialty or department for your checkup:',
+                'chat_booking_doc_step': '👨‍⚕️ Step 3 of 4: Select Specialist Doctor',
+                'chat_booking_doc_prompt': 'Choose your attending specialist physician:',
+                'chat_booking_slot_step': '🕒 Step 4 of 4: Select Date & Available Time Slot',
+                'chat_booking_slot_prompt': 'Select your preferred appointment date and consultation slot:',
+                'chat_booking_summary_title': 'Consultation Booking Summary',
+                'chat_booking_reason_label': 'Reason for Consultation / Symptoms (Fill in below):',
+                'chat_booking_reason_placeholder': 'e.g. Mild chest heaviness, fever, routine checkup...',
+                'chat_booking_confirm_btn': '⚡ Confirm & Generate Live Token',
+                'chat_booking_restart_btn': 'Restart Selection'
             },
             te: {
                 'brand_tagline': 'స్మార్ట్ అపాయింట్‌మెంట్‌లు, లైవ్ ఓపీడీ టోకెన్‌లు, ప్రిస్క్రిప్షన్ అలర్ట్‌లు మరియు బహుభాషా AI మార్గదర్శకత్వంతో కూడిన అత్యాధునిక ఆరోగ్య వ్యవస్థ.',
@@ -3566,7 +3750,21 @@
                 'voice_guide_btn': 'వాయిస్ గైడ్',
                 'speak_symptoms': 'లక్షణాలు మాట్లాడండి',
                 'listening_symptoms': 'వింటోంది...',
-                'listen_token_audio': 'టోకెన్ వివరాలు వినండి'
+                'listen_token_audio': 'టోకెన్ వివరాలు వినండి',
+                'chat_booking_quick_chip': '📅 డాక్టర్ అపాయింట్‌మెంట్ బుక్ చేయండి',
+                'chat_booking_hosp_step': '🏥 దశ 1/4: ఆమోదించబడిన ఆసుపత్రిని ఎంచుకోండి',
+                'chat_booking_hosp_prompt': 'కన్సల్టేషన్ కోసం క్రింది ఆసుపత్రుల నుండి ఒకటి ఎంచుకోండి:',
+                'chat_booking_dept_step': '🩺 దశ 2/4: వైద్య విభాగాన్ని ఎంచుకోండి',
+                'chat_booking_dept_prompt': 'మీ ఆరోగ్య పరీక్ష కోసం స్పెషాలిటీ విభాగాన్ని ఎంచుకోండి:',
+                'chat_booking_doc_step': '👨‍⚕️ దశ 3/4: నిపుణులైన వైద్యుడిని ఎంచుకోండి',
+                'chat_booking_doc_prompt': 'క్రింది వైద్యుల నుండి మీ స్పెషలిస్ట్ డాక్టర్‌ను ఎంచుకోండి:',
+                'chat_booking_slot_step': '🕒 దశ 4/4: తేదీ & సమయ స్లాట్ ఎంచుకోండి',
+                'chat_booking_slot_prompt': 'మీకు అనుకూలమైన తేదీ మరియు అందుబాటులో ఉన్న సమయాన్ని ఎంచుకోండి:',
+                'chat_booking_summary_title': 'కన్సల్టేషన్ బుకింగ్ వివరాలు',
+                'chat_booking_reason_label': 'కన్సల్టేషన్ కారణం / ఆరోగ్య లక్షణాలు (క్రింద నమోదు చేయండి):',
+                'chat_booking_reason_placeholder': 'ఉదా: జ్వరం, ఛాతీలో అసౌకర్యం, సాధారణ ఆరోగ్య పరీక్ష...',
+                'chat_booking_confirm_btn': '⚡ అపాయింట్‌మెంట్ నిర్ధారించండి & లైవ్ టోకెన్ పొందండి',
+                'chat_booking_restart_btn': 'మళ్లీ ప్రారంభించండి'
             },
             hi: {
                 'brand_tagline': 'स्मार्ट अपॉइंटमेंट, लाइव ओपीडी टोकन, प्रिस्क्रिप्शन अलर्ट और बहुभाषी एआई मार्गदर्शन के साथ अगली पीढ़ी का स्वास्थ्य सेवा तंत्र।',
@@ -3688,7 +3886,21 @@
                 'voice_guide_btn': 'वॉयस गाइड',
                 'speak_symptoms': 'लक्षण बोलें',
                 'listening_symptoms': 'सुन रहा है...',
-                'listen_token_audio': 'टोकन विवरण सुनें'
+                'listen_token_audio': 'टोकन विवरण सुनें',
+                'chat_booking_quick_chip': '📅 डॉक्टर अपॉइंटमेंट बुक करें',
+                'chat_booking_hosp_step': '🏥 चरण 1/4: स्वीकृत अस्पताल चुनें',
+                'chat_booking_hosp_prompt': 'परामर्श के लिए नीचे दिए गए विकल्पों में से अस्पताल चुनें:',
+                'chat_booking_dept_step': '🩺 चरण 2/4: विशेषज्ञता विभाग चुनें',
+                'chat_booking_dept_prompt': 'अपनी जांच के लिए चिकित्सा विभाग चुनें:',
+                'chat_booking_doc_step': '👨‍⚕️ चरण 3/4: विशेषज्ञ डॉक्टर चुनें',
+                'chat_booking_doc_prompt': 'उपलब्ध विशेषज्ञ चिकित्सकों में से चयन करें:',
+                'chat_booking_slot_step': '🕒 चरण 4/4: तारीख और समय स्लॉट चुनें',
+                'chat_booking_slot_prompt': 'अपनी सुविधानुसार तारीख और उपलब्ध समय स्लॉट चुनें:',
+                'chat_booking_summary_title': 'परामर्श बुकिंग विवरण',
+                'chat_booking_reason_label': 'परामर्श का कारण / लक्षण (नीचे लिखें):',
+                'chat_booking_reason_placeholder': 'जैसे: बुखार, सीने में भारीपन, सामान्य जांच...',
+                'chat_booking_confirm_btn': '⚡ अपॉइंटमेंट पुष्टि करें और लाइव टोकन प्राप्त करें',
+                'chat_booking_restart_btn': 'पुनः शुरू करें'
             }
         };
 
@@ -5196,8 +5408,17 @@
             }
             ragUploadedFiles = [];
             renderUploadedFiles();
-            updatePromptActionButton();
-            if (chatStage) chatStage.scrollTop = chatStage.scrollHeight;
+            // Conversational In-Chat Booking Intent Detection
+            const lowerQuery = (text || '').toLowerCase().trim();
+            const isBookingIntent = (lowerQuery.includes('book') && (lowerQuery.includes('appointment') || lowerQuery.includes('doctor') || lowerQuery.includes('consult') || lowerQuery.includes('slot') || lowerQuery.includes('hospital'))) ||
+                                    lowerQuery.includes('అపాయింట్‌మెంట్') || lowerQuery.includes('డాక్టర్ బుకింగ్') || lowerQuery.includes('ఆసుపత్రి బుకింగ్') ||
+                                    lowerQuery.includes('अपॉइंटमेंट') || lowerQuery.includes('डॉक्टर परामर्श') || lowerQuery.includes('अस्पताल परामर्श') ||
+                                    lowerQuery === 'book' || lowerQuery === 'appointment' || lowerQuery === 'consultation' || lowerQuery === 'book appointment';
+
+            if (isBookingIntent && !isRegenerate) {
+                startInChatAppointmentBooking();
+                return;
+            }
 
             // Loading Indicator Bubble with Liquid Glass
             const loadingId = 'ragLoad_' + Date.now();
@@ -5339,6 +5560,553 @@
                 .replace(/\n\n/g, '<br><br>')
                 .replace(/\n/g, '<br>')
                 .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#FFFFFF;">$1</strong>');
+        }
+
+        // ========================================================
+        // CONVERSATIONAL IN-CHAT APPOINTMENT BOOKING WIZARD
+        // ========================================================
+        window._chatBooking = {
+            hospitalId: null,
+            hospitalName: '',
+            deptId: null,
+            deptName: '',
+            doctorId: null,
+            doctorName: '',
+            doctorQual: '',
+            date: '',
+            slot: '',
+            reason: ''
+        };
+
+        async function startInChatAppointmentBooking() {
+            const chatStage = document.getElementById('userRagChatHistory');
+            const chatList = document.getElementById('userRagMessagesList');
+            if (chatStage) chatStage.style.display = 'flex';
+
+            // Reset booking state
+            window._chatBooking = {
+                hospitalId: null,
+                hospitalName: '',
+                deptId: null,
+                deptName: '',
+                doctorId: null,
+                doctorName: '',
+                doctorQual: '',
+                date: new Date().toISOString().split('T')[0],
+                slot: '',
+                reason: ''
+            };
+
+            const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+
+            // Fetch approved hospitals if not already cached
+            if (!window._hospList || window._hospList.length === 0) {
+                try {
+                    const res = await fetch('/api/patient/hospitals', { credentials: 'include' });
+                    const data = await res.json();
+                    if (data.success) {
+                        window._hospList = data.hospitals;
+                    }
+                } catch (e) {
+                    console.error("Error fetching hospitals for chat booking:", e);
+                }
+            }
+
+            const hospitals = window._hospList || [];
+            const hospOptionsHtml = hospitals.map(h => `
+                <button type="button" class="chat-option-card" onclick="chatSelectHospital(${h.id}, '${h.name.replace(/'/g, "\\'")}')">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; color: #FFFFFF; font-size: 13px;">🏥 ${h.name}</span>
+                        <span style="font-size: 11px; color: #F59E0B; background: rgba(245,158,11,0.12); padding: 2px 8px; border-radius: 6px; font-weight: 700;">★ ${h.rating || '4.8'}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 3px; font-size: 11.5px; color: #94A3B8;">
+                        <span>📍 ${h.address || h.city}</span>
+                        <span style="color: #00D9FF; font-weight: 600;">${(h.departments || []).length} Specialties</span>
+                    </div>
+                </button>
+            `).join('');
+
+            const msgId = 'chat_book_step1_' + Date.now();
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div id="${msgId}" style="align-self:flex-start;max-width:88%;background:linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(20, 26, 40, 0.65);border:1px solid rgba(255, 255, 255, 0.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 18px;border-radius:18px;font-size:13.5px;color:#E2E8F0;line-height:1.6;box-shadow:0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid rgba(255, 255, 255, 0.08);padding-bottom:6px;">
+                            <div style="font-size:11px;font-weight:700;color:#00D9FF;display:flex;align-items:center;gap:4px;">
+                                <i data-lucide="sparkles" class="icon-xs"></i> Vital Sense Health Assistant
+                            </div>
+                            <span class="chat-booking-step-badge"><i data-lucide="building-2" class="icon-xs"></i> ${dict.chat_booking_hosp_step || 'Step 1/4: Hospital'}</span>
+                        </div>
+                        <div style="font-size: 13.5px; color: #F1F5F9; font-weight: 600; margin-bottom: 10px;">
+                            ${dict.chat_booking_hosp_prompt || 'Please choose an approved hospital from the options below:'}
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            ${hospOptionsHtml}
+                        </div>
+                    </div>
+                `;
+            }
+            refreshIcons();
+            if (chatStage) chatStage.scrollTop = chatStage.scrollHeight;
+        }
+
+        async function chatSelectHospital(hospId, hospName) {
+            window._chatBooking.hospitalId = hospId;
+            window._chatBooking.hospitalName = hospName;
+
+            const chatStage = document.getElementById('userRagChatHistory');
+            const chatList = document.getElementById('userRagMessagesList');
+
+            // Append user selection bubble
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div style="align-self:flex-end;max-width:82%;background:linear-gradient(135deg, rgba(0, 217, 255, 0.22) 0%, rgba(2, 132, 199, 0.1) 100%), rgba(16, 25, 45, 0.7);border:1px solid rgba(0, 217, 255, 0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 16px;border-radius:18px;font-size:13.5px;color:#FFFFFF;box-shadow:0 8px 24px rgba(0, 217, 255, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.35);">
+                        <div>🏥 <strong>${hospName}</strong></div>
+                    </div>
+                `;
+            }
+
+            const hosp = (window._hospList || []).find(h => h.id === hospId);
+            const departments = (hosp && hosp.departments && hosp.departments.length > 0) ? hosp.departments : [
+                { id: 1, name: 'General Medicine' },
+                { id: 2, name: 'Cardiology' },
+                { id: 3, name: 'Pediatrics' },
+                { id: 4, name: 'Emergency & OPD' }
+            ];
+
+            const deptOptionsHtml = departments.map(d => `
+                <button type="button" class="chat-pill-btn" onclick="chatSelectDept(${d.id}, '${d.name.replace(/'/g, "\\'")}')">
+                    <i data-lucide="stethoscope" class="icon-xs" style="color: #00D9FF;"></i> <span>${d.name}</span>
+                </button>
+            `).join('');
+
+            const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            const msgId = 'chat_book_step2_' + Date.now();
+
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div id="${msgId}" style="align-self:flex-start;max-width:88%;background:linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(20, 26, 40, 0.65);border:1px solid rgba(255, 255, 255, 0.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 18px;border-radius:18px;font-size:13.5px;color:#E2E8F0;line-height:1.6;box-shadow:0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid rgba(255, 255, 255, 0.08);padding-bottom:6px;">
+                            <div style="font-size:11px;font-weight:700;color:#00D9FF;display:flex;align-items:center;gap:4px;">
+                                <i data-lucide="sparkles" class="icon-xs"></i> Vital Sense Health Assistant
+                            </div>
+                            <span class="chat-booking-step-badge"><i data-lucide="stethoscope" class="icon-xs"></i> ${dict.chat_booking_dept_step || 'Step 2/4: Department'}</span>
+                        </div>
+                        <div style="font-size: 13.5px; color: #F1F5F9; font-weight: 600; margin-bottom: 10px;">
+                            ${dict.chat_booking_dept_prompt || 'Choose the medical specialty or department for your checkup:'}
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            ${deptOptionsHtml}
+                        </div>
+                    </div>
+                `;
+            }
+            refreshIcons();
+            if (chatStage) chatStage.scrollTop = chatStage.scrollHeight;
+        }
+
+        async function chatSelectDept(deptId, deptName) {
+            window._chatBooking.deptId = deptId;
+            window._chatBooking.deptName = deptName;
+
+            const chatStage = document.getElementById('userRagChatHistory');
+            const chatList = document.getElementById('userRagMessagesList');
+
+            // Append user selection bubble
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div style="align-self:flex-end;max-width:82%;background:linear-gradient(135deg, rgba(0, 217, 255, 0.22) 0%, rgba(2, 132, 199, 0.1) 100%), rgba(16, 25, 45, 0.7);border:1px solid rgba(0, 217, 255, 0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 16px;border-radius:18px;font-size:13.5px;color:#FFFFFF;box-shadow:0 8px 24px rgba(0, 217, 255, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.35);">
+                        <div>🩺 <strong>${deptName}</strong></div>
+                    </div>
+                `;
+            }
+
+            const hosp = (window._hospList || []).find(h => h.id === window._chatBooking.hospitalId);
+            const allDocs = (hosp && hosp.doctors) ? hosp.doctors : [];
+            const matchingDocs = allDocs.filter(d => d.department_id === deptId);
+            const doctors = matchingDocs.length > 0 ? matchingDocs : (allDocs.length > 0 ? allDocs : [
+                { id: 1, name: 'Dr. Senior Specialist', qualification: 'MBBS, MD', specialization: deptName, available_days: 'Mon-Sat' }
+            ]);
+
+            const docOptionsHtml = doctors.map(doc => `
+                <button type="button" class="chat-option-card" onclick="chatSelectDoctor(${doc.id}, '${doc.name.replace(/'/g, "\\'")}', '${(doc.qualification || doc.specialization || '').replace(/'/g, "\\'")}')">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; color: #FFFFFF; font-size: 13px;">👨‍⚕️ ${doc.name}</span>
+                        <span style="font-size: 11px; color: #38BDF8; background: rgba(56,189,248,0.12); padding: 2px 8px; border-radius: 6px; font-weight: 600;">${doc.qualification || doc.specialization}</span>
+                    </div>
+                    <div style="margin-top: 3px; font-size: 11.5px; color: #94A3B8; display: flex; align-items: center; gap: 4px;">
+                        <i data-lucide="calendar" class="icon-xs" style="color: #34D399;"></i> <span>OPD: ${doc.available_days || 'Mon-Sat (09:00 AM - 05:00 PM)'}</span>
+                    </div>
+                </button>
+            `).join('');
+
+            const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            const msgId = 'chat_book_step3_' + Date.now();
+
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div id="${msgId}" style="align-self:flex-start;max-width:88%;background:linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(20, 26, 40, 0.65);border:1px solid rgba(255, 255, 255, 0.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 18px;border-radius:18px;font-size:13.5px;color:#E2E8F0;line-height:1.6;box-shadow:0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid rgba(255, 255, 255, 0.08);padding-bottom:6px;">
+                            <div style="font-size:11px;font-weight:700;color:#00D9FF;display:flex;align-items:center;gap:4px;">
+                                <i data-lucide="sparkles" class="icon-xs"></i> Vital Sense Health Assistant
+                            </div>
+                            <span class="chat-booking-step-badge"><i data-lucide="user-check" class="icon-xs"></i> ${dict.chat_booking_doc_step || 'Step 3/4: Doctor'}</span>
+                        </div>
+                        <div style="font-size: 13.5px; color: #F1F5F9; font-weight: 600; margin-bottom: 10px;">
+                            ${dict.chat_booking_doc_prompt || 'Choose your attending specialist physician:'}
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            ${docOptionsHtml}
+                        </div>
+                    </div>
+                `;
+            }
+            refreshIcons();
+            if (chatStage) chatStage.scrollTop = chatStage.scrollHeight;
+        }
+
+        async function chatSelectDoctor(docId, docName, docQual) {
+            window._chatBooking.doctorId = docId;
+            window._chatBooking.doctorName = docName;
+            window._chatBooking.doctorQual = docQual;
+
+            const chatStage = document.getElementById('userRagChatHistory');
+            const chatList = document.getElementById('userRagMessagesList');
+
+            // Append user selection bubble
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div style="align-self:flex-end;max-width:82%;background:linear-gradient(135deg, rgba(0, 217, 255, 0.22) 0%, rgba(2, 132, 199, 0.1) 100%), rgba(16, 25, 45, 0.7);border:1px solid rgba(0, 217, 255, 0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 16px;border-radius:18px;font-size:13.5px;color:#FFFFFF;box-shadow:0 8px 24px rgba(0, 217, 255, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.35);">
+                        <div>👨‍⚕️ <strong>${docName}</strong></div>
+                    </div>
+                `;
+            }
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+
+            window._chatBooking.date = todayStr;
+
+            const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            const msgId = 'chat_book_step4_' + Date.now();
+
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div id="${msgId}" style="align-self:flex-start;max-width:88%;background:linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(20, 26, 40, 0.65);border:1px solid rgba(255, 255, 255, 0.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 18px;border-radius:18px;font-size:13.5px;color:#E2E8F0;line-height:1.6;box-shadow:0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid rgba(255, 255, 255, 0.08);padding-bottom:6px;">
+                            <div style="font-size:11px;font-weight:700;color:#00D9FF;display:flex;align-items:center;gap:4px;">
+                                <i data-lucide="sparkles" class="icon-xs"></i> Vital Sense Health Assistant
+                            </div>
+                            <span class="chat-booking-step-badge"><i data-lucide="clock" class="icon-xs"></i> ${dict.chat_booking_slot_step || 'Step 4/4: Slot'}</span>
+                        </div>
+                        <div style="font-size: 13.5px; color: #F1F5F9; font-weight: 600; margin-bottom: 8px;">
+                            ${dict.chat_booking_slot_prompt || 'Select your preferred appointment date and consultation slot:'}
+                        </div>
+
+                        <!-- Date Selection Pills -->
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center;">
+                            <button type="button" id="chatDateTodayBtn" class="chat-date-pill active" onclick="chatChangeDate('${todayStr}', this)">
+                                Today (${todayStr})
+                            </button>
+                            <button type="button" id="chatDateTomorrowBtn" class="chat-date-pill" onclick="chatChangeDate('${tomorrowStr}', this)">
+                                Tomorrow (${tomorrowStr})
+                            </button>
+                            <input type="date" class="chat-date-input" value="${todayStr}" min="${todayStr}" onchange="chatChangeDate(this.value, null)">
+                        </div>
+
+                        <div style="font-size: 11.5px; color: #94A3B8; font-weight: 600; margin-bottom: 8px;">Available Time Slots (Click to select):</div>
+                        <div id="chatAvailableSlotsGrid" style="display: flex; flex-wrap: wrap; gap: 8px; min-height: 38px; align-items: center;">
+                            <span style="font-size: 12px; color: #94A3B8;">Loading available consultation slots...</span>
+                        </div>
+                    </div>
+                `;
+            }
+            refreshIcons();
+            if (chatStage) chatStage.scrollTop = chatStage.scrollHeight;
+
+            // Fetch live available slots for this doctor
+            chatLoadSlotsForDoctor(docId, todayStr);
+        }
+
+        async function chatChangeDate(newDate, btnEl) {
+            window._chatBooking.date = newDate;
+            if (btnEl) {
+                document.querySelectorAll('#chatDateTodayBtn, #chatDateTomorrowBtn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                btnEl.classList.add('active');
+            }
+            chatLoadSlotsForDoctor(window._chatBooking.doctorId, newDate);
+        }
+
+        async function chatLoadSlotsForDoctor(doctorId, dateStr) {
+            const container = document.getElementById('chatAvailableSlotsGrid');
+            if (!container) return;
+            container.innerHTML = `<span style="font-size: 12px; color: #00D9FF;"><i data-lucide="loader-2" class="icon-xs" style="animation:spin 1s linear infinite; vertical-align:middle;"></i> Fetching available slots...</span>`;
+            refreshIcons();
+
+            try {
+                const res = await fetch(`/api/patient/doctors/${doctorId}/available-slots?date=${dateStr}`, { credentials: 'include' });
+                const data = await res.json();
+                if (data.success && data.available_slots && data.available_slots.length > 0) {
+                    container.innerHTML = data.available_slots.map(s => `
+                        <button type="button" class="chat-slot-pill" onclick="chatSelectSlot('${s}')">
+                            <i data-lucide="clock" class="icon-xs"></i> <span>${s}</span>
+                        </button>
+                    `).join('');
+                } else if (data.success && data.all_slots && data.all_slots.length > 0) {
+                    container.innerHTML = data.all_slots.slice(0, 8).map(s => `
+                        <button type="button" class="chat-slot-pill" onclick="chatSelectSlot('${s}')">
+                            <i data-lucide="clock" class="icon-xs"></i> <span>${s}</span>
+                        </button>
+                    `).join('');
+                } else {
+                    const fallbackSlots = ['09:00 AM', '10:00 AM', '11:30 AM', '02:00 PM', '03:30 PM', '04:30 PM'];
+                    container.innerHTML = fallbackSlots.map(s => `
+                        <button type="button" class="chat-slot-pill" onclick="chatSelectSlot('${s}')">
+                            <i data-lucide="clock" class="icon-xs"></i> <span>${s}</span>
+                        </button>
+                    `).join('');
+                }
+            } catch (err) {
+                console.error("Chat slot fetch error:", err);
+                const fallbackSlots = ['09:00 AM', '10:00 AM', '11:30 AM', '02:00 PM', '03:30 PM', '04:30 PM'];
+                container.innerHTML = fallbackSlots.map(s => `
+                    <button type="button" class="chat-slot-pill" onclick="chatSelectSlot('${s}')">
+                        <i data-lucide="clock" class="icon-xs"></i> <span>${s}</span>
+                    </button>
+                `).join('');
+            }
+            refreshIcons();
+        }
+
+        async function chatSelectSlot(slotTime) {
+            window._chatBooking.slot = slotTime;
+
+            const chatStage = document.getElementById('userRagChatHistory');
+            const chatList = document.getElementById('userRagMessagesList');
+
+            // Append user selection bubble
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div style="align-self:flex-end;max-width:82%;background:linear-gradient(135deg, rgba(0, 217, 255, 0.22) 0%, rgba(2, 132, 199, 0.1) 100%), rgba(16, 25, 45, 0.7);border:1px solid rgba(0, 217, 255, 0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 16px;border-radius:18px;font-size:13.5px;color:#FFFFFF;box-shadow:0 8px 24px rgba(0, 217, 255, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.35);">
+                        <div>🕒 <strong>${window._chatBooking.date} @ ${slotTime}</strong></div>
+                    </div>
+                `;
+            }
+
+            const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            const msgId = 'chat_book_confirm_' + Date.now();
+
+            if (chatList) {
+                chatList.innerHTML += `
+                    <div id="${msgId}" style="align-self:flex-start;max-width:88%;background:linear-gradient(135deg, rgba(0, 217, 255, 0.12) 0%, rgba(2, 132, 199, 0.04) 100%), rgba(16, 24, 44, 0.75);border:1.5px solid rgba(0, 217, 255, 0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px 18px;border-radius:18px;font-size:13.5px;color:#E2E8F0;line-height:1.6;box-shadow:0 8px 30px rgba(0, 217, 255, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.3);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid rgba(255, 255, 255, 0.08);padding-bottom:6px;">
+                            <div style="font-size:11px;font-weight:700;color:#00D9FF;display:flex;align-items:center;gap:4px;">
+                                <i data-lucide="sparkles" class="icon-xs"></i> Vital Sense Health Assistant
+                            </div>
+                            <span class="chat-booking-step-badge" style="background: rgba(16,185,129,0.15); color: #34D399; border-color: rgba(16,185,129,0.35);"><i data-lucide="check-circle" class="icon-xs"></i> Ready</span>
+                        </div>
+
+                        <!-- Summary Grid -->
+                        <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px;">
+                            <div style="font-size: 12.5px; color: #CBD5E1;">🏥 <strong>Hospital:</strong> <span style="color:#FFFFFF;">${window._chatBooking.hospitalName}</span></div>
+                            <div style="font-size: 12.5px; color: #CBD5E1;">🩺 <strong>Specialty:</strong> <span style="color:#38BDF8;">${window._chatBooking.deptName}</span> &bull; 👨‍⚕️ <span style="color:#FFFFFF;">${window._chatBooking.doctorName}</span></div>
+                            <div style="font-size: 12.5px; color: #CBD5E1;">🕒 <strong>Time:</strong> <span style="color:#34D399; font-weight:700;">${window._chatBooking.date} at ${slotTime}</span></div>
+                        </div>
+
+                        <!-- Fill in Reason / Symptoms Field -->
+                        <div style="margin-bottom: 12px;">
+                            <label style="font-size: 11px; color: #94A3B8; font-weight: 700; display: block; margin-bottom: 5px;">
+                                ${dict.chat_booking_reason_label || 'Reason for Consultation / Symptoms (Fill in below):'}
+                            </label>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <input type="text" id="chatBookingReasonInput" placeholder="${dict.chat_booking_reason_placeholder || 'e.g. Mild chest heaviness, fever, routine checkup...'}" class="chat-reason-input">
+                                <button type="button" class="liquid-center-btn" onclick="chatVoiceSymptoms()" style="min-width: 38px; height: 38px; padding: 0 10px; color: #00D9FF; border-color: rgba(0,217,255,0.3);" title="Speak Symptoms">
+                                    <i data-lucide="mic" class="icon-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Confirmation & Action Buttons -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+                            <button type="button" class="liquid-center-btn" onclick="startInChatAppointmentBooking()" style="font-size: 11px;">
+                                <i data-lucide="rotate-ccw" class="icon-xs"></i> <span>${dict.chat_booking_restart_btn || 'Restart'}</span>
+                            </button>
+                            <button type="button" id="chatConfirmSubmitBtn" class="liquid-center-btn" onclick="submitInChatBooking()" style="height: 34px; padding: 0 16px; font-size: 12px; font-weight: 800; color: #00D9FF; border-color: #00D9FF; background: rgba(0,217,255,0.12);">
+                                <i data-lucide="check-circle-2" class="icon-xs"></i> <span>${dict.chat_booking_confirm_btn || '⚡ Confirm & Book'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            refreshIcons();
+            if (chatStage) chatStage.scrollTop = chatStage.scrollHeight;
+
+            // Focus on reason input
+            setTimeout(() => {
+                const reasonInput = document.getElementById('chatBookingReasonInput');
+                if (reasonInput) reasonInput.focus();
+            }, 100);
+        }
+
+        function chatVoiceSymptoms() {
+            const input = document.getElementById('chatBookingReasonInput');
+            if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+                alert("Voice speech recognition not supported in this browser. Please type your symptoms.");
+                return;
+            }
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const rec = new SpeechRec();
+            rec.lang = currentLang === 'te' ? 'te-IN' : (currentLang === 'hi' ? 'hi-IN' : 'en-US');
+            rec.start();
+            if (input) input.placeholder = '🎙️ Listening to your symptoms...';
+            rec.onresult = (e) => {
+                if (e.results[0] && e.results[0][0] && input) {
+                    input.value = e.results[0][0].transcript;
+                }
+            };
+            rec.onend = () => {
+                if (input) input.placeholder = 'e.g. Mild chest heaviness, fever, routine annual checkup...';
+            };
+        }
+
+        async function submitInChatBooking() {
+            const reasonInput = document.getElementById('chatBookingReasonInput');
+            const issue_description = reasonInput ? reasonInput.value.trim() : '';
+            window._chatBooking.reason = issue_description || 'General OPD Health Consultation';
+
+            const submitBtn = document.getElementById('chatConfirmSubmitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i data-lucide="loader-2" class="icon-xs" style="animation:spin 1s linear infinite;"></i> Generating Token...`;
+            }
+
+            const hospital_id = window._chatBooking.hospitalId;
+            const department_id = window._chatBooking.deptId;
+            const doctor_id = window._chatBooking.doctorId;
+            const appointment_date = window._chatBooking.date;
+            const slot_time = window._chatBooking.slot;
+
+            const chatStage = document.getElementById('userRagChatHistory');
+            const chatList = document.getElementById('userRagMessagesList');
+
+            try {
+                const res = await fetch('/api/patient/appointments/book', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ hospital_id, department_id, doctor_id, appointment_date, slot_time, issue_description: window._chatBooking.reason })
+                });
+                const data = await res.json();
+
+                const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+
+                if (data.success) {
+                    const apt = data.appointment || {
+                        token_number: data.token_number || 1,
+                        hospital_name: window._chatBooking.hospitalName,
+                        doctor_name: window._chatBooking.doctorName,
+                        department_name: window._chatBooking.deptName,
+                        appointment_date: appointment_date,
+                        slot_time: slot_time,
+                        issue_description: window._chatBooking.reason
+                    };
+
+                    const tokenPassId = 'chat_token_pass_' + Date.now();
+
+                    if (chatList) {
+                        chatList.innerHTML += `
+                            <div id="${tokenPassId}" class="card" style="border: 2px solid rgba(0, 217, 255, 0.45); background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(2, 132, 199, 0.25) 100%), rgba(10, 16, 32, 0.9); box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 35px rgba(0,217,255,0.25); margin-top: 10px; border-radius: 20px; animation: fadeInChatStage 0.35s ease;">
+                                <!-- Top Status Banner -->
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 14px; margin-bottom: 16px;">
+                                    <div>
+                                        <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; color: #34D399; text-transform: uppercase; letter-spacing: 0.06em; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.35); padding: 3px 12px; border-radius: 9999px; margin-bottom: 6px;">
+                                            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 10px #10B981;"></span>
+                                            <span>${dict.apt_confirmed_badge || 'Consultation Confirmed'}</span>
+                                        </div>
+                                        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.01em;">
+                                            ${apt.hospital_name}
+                                        </div>
+                                    </div>
+
+                                    <!-- Glowing Live Token Badge -->
+                                    <div style="text-align: center; background: linear-gradient(135deg, rgba(0, 217, 255, 0.35) 0%, rgba(14, 165, 233, 0.45) 100%), rgba(10, 25, 50, 0.8); border: 1.5px solid #00D9FF; border-radius: 16px; padding: 8px 18px; box-shadow: 0 0 25px rgba(0, 217, 255, 0.35), inset 0 1px 1.5px rgba(255,255,255,0.5);">
+                                        <div style="font-size: 10px; color: #E2E8F0; text-transform: uppercase; font-weight: 700; letter-spacing: 0.08em;">${dict.apt_live_token || 'Live Token'}</div>
+                                        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 900; color: #FFFFFF; line-height: 1.1; text-shadow: 0 0 15px rgba(0,217,255,0.8);">
+                                            #${apt.token_number}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Consultation Detail Grid -->
+                                <div class="grid-2" style="gap: 12px; margin-bottom: 14px;">
+                                    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 14px;">
+                                        <div style="font-size: 11px; color: #94A3B8; display: flex; align-items: center; gap: 6px;">
+                                            <i data-lucide="stethoscope" class="icon-xs" style="color: #00D9FF;"></i> ${dict.apt_specialist || 'Specialist Physician'}
+                                        </div>
+                                        <div style="font-weight: 700; color: #FFFFFF; font-size: 14px; margin-top: 2px;">${apt.doctor_name}</div>
+                                        <div style="font-size: 11.5px; color: #38BDF8; margin-top: 1px;">${apt.department_name}</div>
+                                    </div>
+
+                                    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 14px;">
+                                        <div style="font-size: 11px; color: #94A3B8; display: flex; align-items: center; gap: 6px;">
+                                            <i data-lucide="clock" class="icon-xs" style="color: #34D399;"></i> ${dict.apt_slot || 'Scheduled Slot & Date'}
+                                        </div>
+                                        <div style="font-weight: 700; color: #FFFFFF; font-size: 14px; margin-top: 2px;">${apt.appointment_date}</div>
+                                        <div style="font-size: 11.5px; color: #34D399; margin-top: 1px; font-weight: 600;">🕒 ${apt.slot_time}</div>
+                                    </div>
+                                </div>
+
+                                ${apt.issue_description ? `
+                                    <div style="font-size: 12px; color: #CBD5E1; background: rgba(0, 217, 255, 0.06); padding: 10px 14px; border-radius: 10px; border-left: 3px solid #00D9FF; margin-bottom: 14px;">
+                                        <strong style="color: #00D9FF;">${dict.label_symptoms_reason || 'Symptoms / Reason'}:</strong> ${apt.issue_description}
+                                    </div>
+                                ` : ''}
+
+                                <!-- Actions Strip -->
+                                <div style="display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px;">
+                                    <button type="button" class="liquid-center-btn" onclick="speakAppointmentTokenDetails(this, '${apt.hospital_name.replace(/'/g, "\\'")}', '${apt.doctor_name.replace(/'/g, "\\'")}', '${apt.department_name.replace(/'/g, "\\'")}', '${apt.appointment_date}', '${apt.slot_time}', '${apt.token_number}')" style="color: #00D9FF; border-color: rgba(0,217,255,0.4);" title="Listen to appointment confirmation">
+                                        <i data-lucide="volume-2" class="icon-xs"></i> <span>${dict.listen_token_audio || 'Listen Token Details'}</span>
+                                    </button>
+                                    <button type="button" class="liquid-center-btn" onclick="startInChatAppointmentBooking()">
+                                        <i data-lucide="plus" class="icon-xs"></i> <span>${dict.nav_book_appointment || 'Book Another'}</span>
+                                    </button>
+                                    <button type="button" class="liquid-center-btn" onclick="showSection('user-prescription')" style="color: #38BDF8; border-color: #38BDF8;">
+                                        <i data-lucide="pill" class="icon-xs"></i> <span>${dict.nav_prescription || 'Prescription'} ➔</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+
+                        // Auto read-out token confirmation for accessibility
+                        speakAppointmentTokenDetails(null, apt.hospital_name, apt.doctor_name, apt.department_name, apt.appointment_date, apt.slot_time, apt.token_number);
+                    }
+                } else {
+                    if (chatList) {
+                        chatList.innerHTML += `
+                            <div style="align-self:flex-start;max-width:88%;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);backdrop-filter:blur(16px);padding:14px 18px;border-radius:18px;font-size:13.5px;color:#FCA5A5;line-height:1.5;">
+                                <div style="color: #EF4444; font-weight: 700; font-size: 13px; display:flex; align-items:center; gap:6px;"><i data-lucide="alert-circle" class="icon-xs"></i> Booking conflict / slot unavailable</div>
+                                <div style="color: #CBD5E1; font-size: 12px; margin-top: 4px;">${data.message || 'Please pick another date or time slot.'}</div>
+                                <button type="button" class="liquid-center-btn" onclick="startInChatAppointmentBooking()" style="margin-top: 10px;">Try Another Slot</button>
+                            </div>
+                        `;
+                    }
+                }
+            } catch (err) {
+                console.error("In-chat booking error:", err);
+                if (chatList) {
+                    chatList.innerHTML += `
+                        <div style="align-self:flex-start;max-width:88%;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);backdrop-filter:blur(16px);padding:14px 18px;border-radius:18px;font-size:13.5px;color:#FCA5A5;line-height:1.5;">
+                            <div style="color: #EF4444; font-weight: 700; font-size: 13px; display:flex; align-items:center; gap:6px;"><i data-lucide="alert-triangle" class="icon-xs"></i> Network error while booking appointment</div>
+                            <button type="button" class="liquid-center-btn" onclick="startInChatAppointmentBooking()" style="margin-top: 10px;">Retry</button>
+                        </div>
+                    `;
+                }
+            }
+            refreshIcons();
+            if (chatStage) chatStage.scrollTop = chatStage.scrollHeight;
         }
 
         // ========================================================
