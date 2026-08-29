@@ -532,11 +532,101 @@
             gap: 20px;
         }
 
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 1100px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 900px) {
 
             .grid-2,
             .grid-3 {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Stat Telemetry Cards */
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%), rgba(14, 20, 36, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 16px 18px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            transition: all 0.25s ease;
+            box-sizing: border-box;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .stat-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94A3B8;
+        }
+
+        .stat-icon-wrap {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            color: #94A3B8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .live-token-hero-grid {
+            display: grid;
+            grid-template-columns: minmax(280px, 340px) 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 900px) {
+            .live-token-hero-grid {
+                grid-template-columns: 1fr !important;
             }
         }
 
@@ -2221,47 +2311,164 @@
         <!-- Sections: Live Token | Prescription | Health Records    -->
         <!-- ======================================================== -->
 
-        <!-- ADMIN SECTION 1: LIVE TOKEN -->
+        <!-- ADMIN SECTION 1: LIVE TOKEN & PATIENT OPD QUEUE -->
         <div id="admin-live-token" class="section-view">
+            <!-- Top Controls Card -->
             <div class="card" style="padding: 16px 20px; margin-bottom: 20px;">
-                <div
-                    style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <label style="margin: 0; font-size: 13px;">Specialist OPD Queue:</label>
-                        <select id="adminQueueDoctorSelect" onchange="loadAdminQueueState()"
-                            style="width: auto; min-width: 240px;"></select>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <div class="card-icon-badge" style="background: rgba(0, 217, 255, 0.15); color: #00D9FF;"><i data-lucide="phone-forwarded" class="icon-sm"></i></div>
+                        <div>
+                            <div style="font-weight: 800; font-size: 15px; color: #FFFFFF;">Live OPD Queue Telemetry</div>
+                            <div style="font-size: 12px; color: #94A3B8;">Real-time token management, patient queue stream, and room callout</div>
+                        </div>
                     </div>
-                    <div style="display: flex; gap: 8px;">
-                        <button class="metal-btn metal-btn-danger" onclick="skipAdminToken()"><i
-                                data-lucide="skip-forward" class="icon-xs"></i> Skip Token</button>
-                        <button class="metal-btn metal-btn-primary" onclick="callAdminNextToken()"><i
-                                data-lucide="phone-forwarded" class="icon-xs"></i> Call Next Patient (➔)</button>
+
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <label style="margin: 0; font-size: 12.5px; font-weight: 700; color: #CBD5E1;">Attending Specialist:</label>
+                            <select id="adminQueueDoctorSelect" onchange="loadAdminQueueState(true)" style="width: auto; min-width: 240px;"></select>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button class="liquid-center-btn" onclick="skipAdminToken()" title="Skip currently absent token" style="color: #F59E0B; border-color: rgba(245,158,11,0.4);">
+                                <i data-lucide="skip-forward" class="icon-xs"></i> <span>Skip</span>
+                            </button>
+                            <button class="liquid-center-btn" onclick="callAdminNextToken()" title="Call next patient in queue" style="color: #00D9FF; border-color: #00D9FF; font-weight: 800; background: rgba(0,217,255,0.12);">
+                                <i data-lucide="phone-forwarded" class="icon-xs"></i> <span>Call Next Patient (➔)</span>
+                            </button>
+                            <button class="liquid-center-btn" onclick="loadAdminQueueState(false)" title="Refresh live telemetry">
+                                <i data-lucide="refresh-cw" class="icon-xs"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Big Live Token Callout Screen -->
-            <div class="token-hero-box">
-                <div style="text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #94A3B8;"
-                    id="adminQueueDocName">DOCTOR OPD QUEUE</div>
-                <div style="font-size: 14px; color: #E2E8F0; margin-top: 4px;">CURRENTLY SERVING TOKEN</div>
-                <div class="token-num-big" id="adminCurrentTokenVal">--</div>
+            <!-- Big Live Token Callout Hero Screen (Split View: Token on Left, Serving Patient on Right) -->
+            <div class="card" style="padding: 24px; margin-bottom: 20px; border: 1.5px solid rgba(0, 217, 255, 0.35); background: radial-gradient(circle at 20% 30%, rgba(0, 217, 255, 0.12) 0%, rgba(13, 17, 30, 0.95) 75%);">
+                <div style="display: grid; grid-template-columns: minmax(280px, 340px) 1fr; gap: 24px; align-items: stretch;" class="live-token-hero-grid">
+                    
+                    <!-- Left: Token Display Box -->
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 20px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #34D399; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.35); padding: 3px 12px; border-radius: 9999px; margin-bottom: 10px;">
+                                <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 10px #10B981;"></span>
+                                <span>NOW SERVING IN ROOM</span>
+                            </div>
+                            <div id="adminQueueDocName" style="font-size: 13px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.5px;">
+                                DOCTOR OPD QUEUE
+                            </div>
+                        </div>
 
-                <div style="display: flex; justify-content: center; gap: 24px; margin-top: 10px;">
-                    <div>
-                        <div style="font-size: 11px; color: var(--text-muted);">NEXT PATIENT TOKEN</div>
-                        <div style="font-size: 20px; font-weight: 800; color: #FFFFFF;" id="adminNextTokenVal">--</div>
+                        <div style="margin: 14px 0;">
+                            <div class="token-num-big" id="adminCurrentTokenVal" style="margin: 0; font-size: 72px; line-height: 1;">--</div>
+                            <div style="font-size: 12px; color: #38BDF8; font-weight: 700; margin-top: 4px;" id="adminServingStatusText">Consultation in Progress</div>
+                        </div>
+
+                        <!-- Mini Token Sequence Strip -->
+                        <div>
+                            <div style="font-size: 10.5px; color: #94A3B8; margin-bottom: 6px; text-transform: uppercase; font-weight: 700;">Live Sequence:</div>
+                            <div class="token-sequence-bar" id="adminTokenSequenceBar" style="display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;"></div>
+                        </div>
                     </div>
-                    <div style="width: 1px; background: rgba(255,255,255,0.1);"></div>
-                    <div>
-                        <div style="font-size: 11px; color: var(--text-muted);">WAITING IN OPD</div>
-                        <div style="font-size: 20px; font-weight: 800; color: #38BDF8;" id="adminWaitingCountVal">0
+
+                    <!-- Right: Currently Serving Patient Profile Details -->
+                    <div id="adminServingPatientCard" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(0, 217, 255, 0.25); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <!-- Injected dynamically by JS: patient name, ABHA, contact, slot, symptoms, actions -->
+                        <div style="text-align: center; color: #94A3B8; padding: 30px 0;">
+                            <i data-lucide="loader-2" class="icon-md" style="animation: spin 1s linear infinite; color: #00D9FF; margin-bottom: 8px;"></i>
+                            <div>Loading active patient details...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telemetry Metrics Strip -->
+            <div class="grid-4" style="gap: 16px; margin-bottom: 24px;">
+                <div class="stat-card" style="border-color: rgba(0, 217, 255, 0.35);">
+                    <div class="stat-header">
+                        <span class="stat-title">🎯 Now Serving</span>
+                        <div class="stat-icon-wrap" style="color: #00D9FF; background: rgba(0, 217, 255, 0.1);"><i data-lucide="play" class="icon-sm"></i></div>
+                    </div>
+                    <div class="stat-value" id="adminMetricCurrentToken" style="color: #00D9FF; font-size: 26px;">--</div>
+                    <div class="stat-label" id="adminMetricCurrentPatient">Active in consultation room</div>
+                </div>
+
+                <div class="stat-card" style="border-color: rgba(56, 189, 248, 0.3);">
+                    <div class="stat-header">
+                        <span class="stat-title">⏳ Next in Line</span>
+                        <div class="stat-icon-wrap" style="color: #38BDF8; background: rgba(56, 189, 248, 0.1);"><i data-lucide="user-check" class="icon-sm"></i></div>
+                    </div>
+                    <div class="stat-value" id="adminMetricNextToken" style="color: #FFFFFF; font-size: 26px;">--</div>
+                    <div class="stat-label" id="adminMetricNextPatient">Next patient preparing</div>
+                </div>
+
+                <div class="stat-card" style="border-color: rgba(245, 158, 11, 0.3);">
+                    <div class="stat-header">
+                        <span class="stat-title">👥 Waiting in OPD</span>
+                        <div class="stat-icon-wrap" style="color: #F59E0B; background: rgba(245, 158, 11, 0.1);"><i data-lucide="users" class="icon-sm"></i></div>
+                    </div>
+                    <div class="stat-value" id="adminWaitingCountVal" style="color: #F59E0B; font-size: 26px;">0</div>
+                    <div class="stat-label">Patients in queue waiting area</div>
+                </div>
+
+                <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.3);">
+                    <div class="stat-header">
+                        <span class="stat-title">✅ Completed Today</span>
+                        <div class="stat-icon-wrap" style="color: #34D399; background: rgba(16, 185, 129, 0.1);"><i data-lucide="check-check" class="icon-sm"></i></div>
+                    </div>
+                    <div class="stat-value" id="adminCompletedCountVal" style="color: #34D399; font-size: 26px;">0</div>
+                    <div class="stat-label">Consultations finished today</div>
+                </div>
+            </div>
+
+            <!-- Complete Live Patient Queue Table -->
+            <div class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                    <div class="card-title-group">
+                        <div class="card-icon-badge" style="background: rgba(0, 217, 255, 0.15); color: #00D9FF;"><i data-lucide="list-ordered" class="icon-sm"></i></div>
+                        <div>
+                            <div class="card-title">Live OPD Patient Queue &amp; Appointment Roster</div>
+                            <div class="card-subtitle">Detailed patient waitlist with token progression, symptoms, and instant callout</div>
+                        </div>
+                    </div>
+
+                    <!-- Search and Status Filter Chips -->
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <div style="position: relative;">
+                            <input type="text" id="adminQueueSearchInput" oninput="filterAdminQueueTable()" placeholder="Search patient, ABHA, phone..." style="padding: 7px 12px 7px 32px; font-size: 12.5px; width: 220px; border-radius: 10px;">
+                            <i data-lucide="search" class="icon-xs" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #94A3B8;"></i>
+                        </div>
+
+                        <div style="display: flex; gap: 6px;" id="adminQueueFilterButtons">
+                            <button type="button" class="liquid-center-btn" id="filterBtn_all" onclick="setAdminQueueFilter('all', this)" style="padding: 4px 12px; font-size: 11.5px; color: #00D9FF; border-color: #00D9FF;">All (<span id="adminQueueCountAll">0</span>)</button>
+                            <button type="button" class="liquid-center-btn" id="filterBtn_serving" onclick="setAdminQueueFilter('serving', this)" style="padding: 4px 12px; font-size: 11.5px;">🟢 Serving (<span id="adminQueueCountServing">0</span>)</button>
+                            <button type="button" class="liquid-center-btn" id="filterBtn_waiting" onclick="setAdminQueueFilter('waiting', this)" style="padding: 4px 12px; font-size: 11.5px;">⏳ Waiting (<span id="adminQueueCountWaiting">0</span>)</button>
+                            <button type="button" class="liquid-center-btn" id="filterBtn_completed" onclick="setAdminQueueFilter('completed', this)" style="padding: 4px 12px; font-size: 11.5px;">✅ Done (<span id="adminQueueCountCompleted">0</span>)</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="token-sequence-bar" id="adminTokenSequenceBar"
-                    style="margin-top: 18px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;"></div>
+                <div class="data-table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Token #</th>
+                                <th>Status</th>
+                                <th>Patient Name &amp; Profile</th>
+                                <th>Contact Details</th>
+                                <th>Slot Date &amp; Time</th>
+                                <th>Symptoms / Chief Complaint</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminPatientQueueTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading patient queue...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
@@ -6851,66 +7058,431 @@
         }
 
 
-        // ========================================================
-        // ADMIN (HOSPITAL ADMIN) CONTROLLER FUNCTIONS
-        // ========================================================
+        window._adminQueueData = null;
+        window._adminQueueFilter = 'all';
 
-        // Admin Section 1: Live Token
-        async function loadAdminQueueState() {
+        // Admin Section 1: Live Token & Detailed Patient OPD Queue
+        async function loadAdminQueueState(keepDoctorSelection = false) {
             try {
-                const res = await fetch('/api/hospital/doctors', { credentials: 'include' });
-                const data = await res.json();
                 const select = document.getElementById('adminQueueDoctorSelect');
-                if (data.success && data.doctors.length > 0) {
-                    select.innerHTML = data.doctors.map(d => `<option value="${d.id}">${d.name} (${d.specialization})</option>`).join('');
-                    const docId = select.value;
-                    const resQueue = await fetch(`/api/hospital/queue/${docId}`, { credentials: 'include' });
-                    const qData = await resQueue.json();
-                    if (qData.success) {
-                        const q = qData.queue;
-                        document.getElementById('adminQueueDocName').textContent = `${q.doctor_name} • ${q.department_name}`;
-                        document.getElementById('adminCurrentTokenVal').textContent = `#${q.current_token}`;
-                        document.getElementById('adminNextTokenVal').textContent = `#${q.next_token}`;
-                        document.getElementById('adminWaitingCountVal').textContent = q.waiting_count;
+                const previousDocId = select ? select.value : null;
 
-                        const bar = document.getElementById('adminTokenSequenceBar');
+                // Load doctor list if not populated
+                if (!select || select.options.length === 0) {
+                    const res = await fetch('/api/hospital/doctors', { credentials: 'include' });
+                    const data = await res.json();
+                    if (data.success && data.doctors.length > 0) {
+                        select.innerHTML = data.doctors.map(d => `<option value="${d.id}">${d.name} (${d.specialization})</option>`).join('');
+                        if (previousDocId) select.value = previousDocId;
+                    }
+                }
+
+                const docId = select ? select.value : 1;
+                if (!docId) return;
+
+                const resQueue = await fetch(`/api/hospital/queue/${docId}`, { credentials: 'include' });
+                const qData = await resQueue.json();
+                if (qData.success) {
+                    const q = qData.queue;
+                    window._adminQueueData = q;
+
+                    // Update Hero Token Box & Doctor Name
+                    const docNameEl = document.getElementById('adminQueueDocName');
+                    if (docNameEl) docNameEl.textContent = `${q.doctor_name} • ${q.department_name} (${q.hospital_name})`;
+                    
+                    const curTokenEl = document.getElementById('adminCurrentTokenVal');
+                    if (curTokenEl) curTokenEl.textContent = `#${q.current_token}`;
+                    
+                    const servingStatusEl = document.getElementById('adminServingStatusText');
+                    if (servingStatusEl) {
+                        servingStatusEl.textContent = q.currently_serving_patient 
+                            ? `Serving ${q.currently_serving_patient.patient_name} (Token #${q.current_token})` 
+                            : `Open Consultation Room (Token #${q.current_token})`;
+                    }
+
+                    // Render Telemetry Metric Cards
+                    const mCurTok = document.getElementById('adminMetricCurrentToken');
+                    if (mCurTok) mCurTok.textContent = `#${q.current_token}`;
+                    const mCurPat = document.getElementById('adminMetricCurrentPatient');
+                    if (mCurPat) {
+                        mCurPat.textContent = q.currently_serving_patient 
+                            ? `${q.currently_serving_patient.patient_name} (${q.currently_serving_patient.slot_time})` 
+                            : 'No specific patient assigned';
+                    }
+
+                    const mNextTok = document.getElementById('adminMetricNextToken');
+                    if (mNextTok) mNextTok.textContent = `#${q.next_token}`;
+                    const mNextPat = document.getElementById('adminMetricNextPatient');
+                    if (mNextPat) {
+                        const nextP = (q.patients_queue || []).find(p => p.token_number === q.next_token);
+                        mNextPat.textContent = nextP ? `${nextP.patient_name} (${nextP.slot_time})` : 'Next patient in line';
+                    }
+
+                    const waitVal = document.getElementById('adminWaitingCountVal');
+                    if (waitVal) waitVal.textContent = q.waiting_count || 0;
+
+                    const compVal = document.getElementById('adminCompletedCountVal');
+                    if (compVal) compVal.textContent = q.completed_count || 0;
+
+                    // Mini Token Sequence Bar
+                    const bar = document.getElementById('adminTokenSequenceBar');
+                    if (bar) {
                         let pills = '';
-                        for (let i = Math.max(1, q.current_token - 2); i <= q.current_token + 5; i++) {
+                        for (let i = Math.max(1, q.current_token - 2); i <= Math.max(q.current_token + 4, q.total_tokens); i++) {
                             const isCur = i === q.current_token;
-                            pills += `<div class="token-pill ${isCur ? 'active' : ''}">${isCur ? '▶ ' : ''}#${i}</div>`;
+                            const isPast = i < q.current_token;
+                            const hasPatient = (q.patients_queue || []).some(p => p.token_number === i);
+                            pills += `
+                                <div class="token-pill ${isCur ? 'active' : ''}" style="${isPast ? 'opacity:0.6;' : ''} ${hasPatient ? 'font-weight:800;' : ''}" title="Token #${i}">
+                                    ${isCur ? '▶ ' : ''}#${i}
+                                </div>
+                            `;
                         }
                         bar.innerHTML = pills;
                     }
+
+                    // Render Currently Serving Patient Details Card
+                    renderServingPatientCard(q.currently_serving_patient, q);
+
+                    // Render Patient Queue Table & Counters
+                    renderAdminPatientQueueTable(q.patients_queue || []);
                 }
                 refreshIcons();
-            } catch (e) { console.error(e); }
+            } catch (e) { 
+                console.error("loadAdminQueueState error:", e); 
+            }
+        }
+
+        function renderServingPatientCard(patient, queue) {
+            const container = document.getElementById('adminServingPatientCard');
+            if (!container) return;
+
+            if (!patient) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 24px 10px;">
+                        <div style="font-size: 32px; margin-bottom: 8px;">🪑</div>
+                        <div style="font-size: 15px; font-weight: 700; color: #FFFFFF;">Walk-in / Unassigned Token #${queue.current_token}</div>
+                        <div style="font-size: 12px; color: #94A3B8; margin-top: 4px; max-width: 320px; margin-left: auto; margin-right: auto;">
+                            No registered online appointment matches Token #${queue.current_token}. You can accept walk-in patients or call the next booked patient.
+                        </div>
+                        <div style="display: flex; gap: 8px; justify-content: center; margin-top: 16px;">
+                            <button type="button" class="liquid-center-btn" onclick="callAdminNextToken()" style="color: #00D9FF; border-color: #00D9FF; font-weight: 700;">
+                                <i data-lucide="phone-forwarded" class="icon-xs"></i> <span>Call Next Patient (Token #${queue.next_token})</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                refreshIcons();
+                return;
+            }
+
+            container.innerHTML = `
+                <div>
+                    <!-- Patient Name & Top Row -->
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, rgba(0, 217, 255, 0.3) 0%, rgba(2, 132, 199, 0.2) 100%); border: 1.5px solid #00D9FF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #FFFFFF;">
+                                ${patient.patient_name.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 800; color: #FFFFFF;">
+                                    ${patient.patient_name}
+                                </div>
+                                <div style="font-size: 11.5px; color: #94A3B8; display: flex; gap: 8px; align-items: center; margin-top: 2px;">
+                                    <span>Age: <strong style="color:#FFFFFF;">${patient.patient_age}</strong></span>
+                                    <span>&bull;</span>
+                                    <span>Gender: <strong style="color:#FFFFFF;">${patient.patient_gender}</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ABHA & Token Badges -->
+                        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                            <span style="font-size: 11px; background: rgba(0, 217, 255, 0.12); color: #00D9FF; border: 1px solid rgba(0, 217, 255, 0.35); padding: 3px 10px; border-radius: 9999px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
+                                <i data-lucide="credit-card" class="icon-xs"></i> ${patient.patient_abha}
+                            </span>
+                            <span style="font-size: 11.5px; background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 3px 12px; border-radius: 9999px; font-weight: 800;">
+                                Token #${patient.token_number}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 2-Column Info Grid -->
+                    <div class="grid-2" style="gap: 10px; margin-bottom: 12px;">
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 8px 12px;">
+                            <div style="font-size: 11px; color: #94A3B8; display: flex; align-items: center; gap: 5px;">
+                                <i data-lucide="phone" class="icon-xs" style="color: #38BDF8;"></i> Contact Information
+                            </div>
+                            <div style="font-size: 12.5px; color: #FFFFFF; font-weight: 600; margin-top: 2px;">
+                                ${patient.patient_phone}
+                            </div>
+                            <div style="font-size: 11px; color: #94A3B8;">${patient.patient_email}</div>
+                        </div>
+
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 8px 12px;">
+                            <div style="font-size: 11px; color: #94A3B8; display: flex; align-items: center; gap: 5px;">
+                                <i data-lucide="clock" class="icon-xs" style="color: #34D399;"></i> Scheduled Slot &amp; Date
+                            </div>
+                            <div style="font-size: 12.5px; color: #34D399; font-weight: 700; margin-top: 2px;">
+                                ${patient.slot_time}
+                            </div>
+                            <div style="font-size: 11px; color: #CBD5E1;">Date: ${patient.appointment_date}</div>
+                        </div>
+                    </div>
+
+                    <!-- Chief Complaint / Reported Symptoms -->
+                    <div style="background: rgba(0, 217, 255, 0.05); border-left: 3px solid #00D9FF; border-radius: 8px; padding: 8px 12px; margin-bottom: 16px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #00D9FF; margin-bottom: 2px;">
+                            Reported Symptoms / Consultation Reason:
+                        </div>
+                        <div style="font-size: 12px; color: #E2E8F0; line-height: 1.45;">
+                            ${patient.issue_description}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Quick Actions -->
+                <div style="display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px;">
+                    <button type="button" class="liquid-center-btn" onclick="speakAdminTokenAnnouncement(${patient.token_number}, '${patient.patient_name.replace(/'/g, "\\'")}', '${queue.doctor_name.replace(/'/g, "\\'")}', '${queue.department_name.replace(/'/g, "\\'")}')" style="color: #00D9FF; border-color: rgba(0,217,255,0.4);" title="Speak voice announcement for patient">
+                        <i data-lucide="volume-2" class="icon-xs"></i> <span>Announce Room Call</span>
+                    </button>
+                    <button type="button" class="liquid-center-btn" onclick="adminPrescribeForPatient(${patient.appointment_id})" style="color: #38BDF8; border-color: #38BDF8; font-weight: 700;" title="Write prescription for this patient">
+                        <i data-lucide="file-plus" class="icon-xs"></i> <span>Prescribe &amp; Consult</span>
+                    </button>
+                    <button type="button" class="liquid-center-btn" onclick="completeAdminQueueAppointment(${patient.appointment_id})" style="color: #34D399; border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.12);" title="Mark consultation finished">
+                        <i data-lucide="check-circle" class="icon-xs"></i> <span>Mark Done</span>
+                    </button>
+                </div>
+            `;
+            refreshIcons();
+        }
+
+        function renderAdminPatientQueueTable(patients) {
+            const tbody = document.getElementById('adminPatientQueueTableBody');
+            if (!tbody) return;
+
+            // Update Counter Badges
+            const allCount = patients.length;
+            const servingCount = patients.filter(p => p.queue_status === 'serving').length;
+            const waitingCount = patients.filter(p => p.queue_status === 'waiting').length;
+            const completedCount = patients.filter(p => p.queue_status === 'completed').length;
+
+            const cAll = document.getElementById('adminQueueCountAll');
+            if (cAll) cAll.textContent = allCount;
+            const cServ = document.getElementById('adminQueueCountServing');
+            if (cServ) cServ.textContent = servingCount;
+            const cWait = document.getElementById('adminQueueCountWaiting');
+            if (cWait) cWait.textContent = waitingCount;
+            const cComp = document.getElementById('adminQueueCountCompleted');
+            if (cComp) cComp.textContent = completedCount;
+
+            // Apply search and status filter
+            const query = (document.getElementById('adminQueueSearchInput')?.value || '').toLowerCase().trim();
+            const filterType = window._adminQueueFilter || 'all';
+
+            const filtered = patients.filter(p => {
+                if (filterType !== 'all' && p.queue_status !== filterType) return false;
+                if (query) {
+                    const matchName = (p.patient_name || '').toLowerCase().includes(query);
+                    const matchPhone = (p.patient_phone || '').toLowerCase().includes(query);
+                    const matchAbha = (p.patient_abha || '').toLowerCase().includes(query);
+                    const matchToken = String(p.token_number).includes(query);
+                    const matchIssue = (p.issue_description || '').toLowerCase().includes(query);
+                    if (!matchName && !matchPhone && !matchAbha && !matchToken && !matchIssue) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: #94A3B8; padding: 28px;">
+                            <div style="font-size: 24px; margin-bottom: 6px;">🔍</div>
+                            <div>No patients found matching the selected filter in this OPD queue.</div>
+                        </td>
+                    </tr>
+                `;
+                refreshIcons();
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                let statusBadge = '';
+                if (p.queue_status === 'serving') {
+                    statusBadge = `
+                        <span style="display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; color:#34D399; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); padding:3px 10px; border-radius:9999px;">
+                            <span style="width:6px; height:6px; border-radius:50%; background:#10B981; box-shadow:0 0 8px #10B981;"></span>
+                            SERVING NOW
+                        </span>
+                    `;
+                } else if (p.queue_status === 'waiting') {
+                    statusBadge = `
+                        <span style="display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#F59E0B; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); padding:3px 10px; border-radius:9999px;">
+                            <i data-lucide="clock" class="icon-xs"></i> WAITING
+                        </span>
+                    `;
+                } else {
+                    statusBadge = `
+                        <span style="display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; color:#94A3B8; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); padding:3px 10px; border-radius:9999px;">
+                            <i data-lucide="check" class="icon-xs"></i> COMPLETED
+                        </span>
+                    `;
+                }
+
+                const isCurrent = p.queue_status === 'serving';
+
+                return `
+                    <tr style="${isCurrent ? 'background: rgba(0, 217, 255, 0.08); border-left: 3px solid #00D9FF;' : ''}">
+                        <td>
+                            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 900; color: ${isCurrent ? '#00D9FF' : '#FFFFFF'};">
+                                #${p.token_number}
+                            </div>
+                        </td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div style="font-weight: 700; color: #FFFFFF; font-size: 13.5px;">${p.patient_name}</div>
+                            <div style="font-size: 11px; color: #94A3B8; display: flex; gap: 6px; align-items: center; margin-top: 2px;">
+                                <span>Age: ${p.patient_age}</span> &bull; 
+                                <span>Gender: ${p.patient_gender}</span>
+                            </div>
+                            <div style="font-size: 10.5px; color: #38BDF8; font-family: monospace; margin-top: 2px;">${p.patient_abha}</div>
+                        </td>
+                        <td>
+                            <div style="font-size: 12px; color: #FFFFFF; font-weight: 600;">${p.patient_phone}</div>
+                            <div style="font-size: 11px; color: #94A3B8;">${p.patient_email}</div>
+                        </td>
+                        <td>
+                            <div style="font-size: 12px; color: #34D399; font-weight: 700;">🕒 ${p.slot_time}</div>
+                            <div style="font-size: 11px; color: #94A3B8;">${p.appointment_date}</div>
+                        </td>
+                        <td>
+                            <div style="font-size: 12px; color: #CBD5E1; max-width: 260px; white-space: normal; line-height: 1.4;">
+                                ${p.issue_description}
+                            </div>
+                        </td>
+                        <td style="text-align: right;">
+                            <div style="display: inline-flex; gap: 6px; align-items: center;">
+                                <button type="button" class="liquid-center-btn" onclick="callAdminSpecificToken(${p.token_number})" style="padding: 4px 10px; font-size: 11px; ${isCurrent ? 'color:#34D399; border-color:#34D399;' : 'color:#00D9FF; border-color:rgba(0,217,255,0.4);'}" title="Call this token to consultation room">
+                                    <i data-lucide="phone-forwarded" class="icon-xs"></i> <span>${isCurrent ? 'Serving' : 'Call'}</span>
+                                </button>
+                                <button type="button" class="liquid-center-btn" onclick="adminPrescribeForPatient(${p.appointment_id})" style="padding: 4px 10px; font-size: 11px; color: #38BDF8; border-color: rgba(56,189,248,0.4);" title="Write prescription">
+                                    <i data-lucide="file-plus" class="icon-xs"></i>
+                                </button>
+                                ${p.queue_status !== 'completed' ? `
+                                    <button type="button" class="liquid-center-btn" onclick="completeAdminQueueAppointment(${p.appointment_id})" style="padding: 4px 8px; font-size: 11px; color: #34D399; border-color: rgba(16,185,129,0.3);" title="Mark Completed">
+                                        <i data-lucide="check" class="icon-xs"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        function setAdminQueueFilter(filterType, btnEl) {
+            window._adminQueueFilter = filterType;
+            const btnGroup = document.getElementById('adminQueueFilterButtons');
+            if (btnGroup) {
+                btnGroup.querySelectorAll('button').forEach(b => {
+                    b.style.color = '#CBD5E1';
+                    b.style.borderColor = 'rgba(255,255,255,0.12)';
+                });
+            }
+            if (btnEl) {
+                btnEl.style.color = '#00D9FF';
+                btnEl.style.borderColor = '#00D9FF';
+            }
+            if (window._adminQueueData && window._adminQueueData.patients_queue) {
+                renderAdminPatientQueueTable(window._adminQueueData.patients_queue);
+            }
+        }
+
+        function filterAdminQueueTable() {
+            if (window._adminQueueData && window._adminQueueData.patients_queue) {
+                renderAdminPatientQueueTable(window._adminQueueData.patients_queue);
+            }
         }
 
         async function callAdminNextToken() {
-            const docId = document.getElementById('adminQueueDoctorSelect').value;
+            const docId = document.getElementById('adminQueueDoctorSelect')?.value;
             if (!docId) return;
             try {
-                await fetch(`/api/hospital/queue/${docId}/call-next`, { method: 'POST', credentials: 'include' });
-                loadAdminQueueState();
-            } catch (e) { alert("Failed to call next token"); }
+                const res = await fetch(`/api/hospital/queue/${docId}/call-next`, { method: 'POST', credentials: 'include' });
+                const data = await res.json();
+                if (data.success) {
+                    await loadAdminQueueState(true);
+                    if (window._adminQueueData && window._adminQueueData.currently_serving_patient) {
+                        const p = window._adminQueueData.currently_serving_patient;
+                        speakAdminTokenAnnouncement(p.token_number, p.patient_name, window._adminQueueData.doctor_name, window._adminQueueData.department_name);
+                    }
+                }
+            } catch (e) { 
+                alert("Failed to call next token"); 
+            }
+        }
+
+        async function callAdminSpecificToken(tokenNum) {
+            const docId = document.getElementById('adminQueueDoctorSelect')?.value;
+            if (!docId) return;
+            try {
+                const res = await fetch(`/api/hospital/queue/${docId}/call-token/${tokenNum}`, { method: 'POST', credentials: 'include' });
+                const data = await res.json();
+                if (data.success) {
+                    await loadAdminQueueState(true);
+                    if (window._adminQueueData && window._adminQueueData.currently_serving_patient) {
+                        const p = window._adminQueueData.currently_serving_patient;
+                        speakAdminTokenAnnouncement(p.token_number, p.patient_name, window._adminQueueData.doctor_name, window._adminQueueData.department_name);
+                    }
+                }
+            } catch (e) {
+                alert("Failed to call token");
+            }
         }
 
         async function skipAdminToken() {
-            const docId = document.getElementById('adminQueueDoctorSelect').value;
+            const docId = document.getElementById('adminQueueDoctorSelect')?.value;
             if (!docId) return;
             try {
                 await fetch(`/api/hospital/queue/${docId}/skip`, { method: 'POST', credentials: 'include' });
-                loadAdminQueueState();
-            } catch (e) { alert("Failed to skip token"); }
+                loadAdminQueueState(true);
+            } catch (e) { 
+                alert("Failed to skip token"); 
+            }
         }
 
-        async function startAdminQueue() {
-            const docId = document.getElementById('adminQueueDoctorSelect').value;
+        async function completeAdminQueueAppointment(aptId) {
+            const docId = document.getElementById('adminQueueDoctorSelect')?.value;
             if (!docId) return;
             try {
-                await fetch(`/api/hospital/queue/${docId}/start`, { method: 'POST', credentials: 'include' });
-                loadAdminQueueState();
-            } catch (e) { alert("Failed to start queue"); }
+                const res = await fetch(`/api/hospital/queue/${docId}/complete/${aptId}`, { method: 'POST', credentials: 'include' });
+                const data = await res.json();
+                if (data.success) {
+                    loadAdminQueueState(true);
+                }
+            } catch (e) {
+                alert("Failed to complete appointment");
+            }
+        }
+
+        function speakAdminTokenAnnouncement(tokenNum, patientName, docName, deptName) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const text = `Token number ${tokenNum}, ${patientName}, please report to ${docName} in ${deptName} consultation room.`;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.95;
+            utterance.pitch = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function adminPrescribeForPatient(aptId) {
+            showSection('admin-prescription');
+            setTimeout(() => {
+                if (typeof loadAdminAppointmentsAndPrescriptions === 'function') {
+                    loadAdminAppointmentsAndPrescriptions();
+                }
+            }, 100);
         }
 
         // Admin Section 2: Prescription Allocation & Appointments
