@@ -56,6 +56,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 )
 Button.displayName = "Button"
 
+export { Button, buttonVariants, liquidbuttonVariants, LiquidButton }
+
 const liquidbuttonVariants = cva(
   "inline-flex items-center transition-colors justify-center cursor-pointer gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
@@ -140,6 +142,7 @@ function GlassFilter() {
           height="100%"
           colorInterpolationFilters="sRGB"
         >
+          {/* Generate turbulent noise for distortion */}
           <feTurbulence
             type="fractalNoise"
             baseFrequency="0.05 0.05"
@@ -147,7 +150,11 @@ function GlassFilter() {
             seed="1"
             result="turbulence"
           />
+
+          {/* Blur the turbulence pattern slightly */}
           <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+
+          {/* Displace the source graphic with the noise */}
           <feDisplacementMap
             in="SourceGraphic"
             in2="blurredNoise"
@@ -156,7 +163,11 @@ function GlassFilter() {
             yChannelSelector="B"
             result="displaced"
           />
+
+          {/* Apply overall blur on the final result */}
           <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
+
+          {/* Output the result */}
           <feComposite in="finalBlur" in2="finalBlur" operator="over" />
         </filter>
       </defs>
@@ -368,5 +379,3 @@ export const MetalButton = React.forwardRef<
 });
  
 MetalButton.displayName = "MetalButton";
-
-export { Button, buttonVariants, liquidbuttonVariants, LiquidButton, GlassFilter }
