@@ -100,6 +100,7 @@ class User(db.Model):
     full_name = db.Column(db.String(120))
     phone = db.Column(db.String(20))
     age = db.Column(db.Integer)
+    gender = db.Column(db.String(20), default='Male')
     role = db.Column(db.String(30), default='patient')  # 'super_admin' | 'hospital_admin' | 'patient'
     hospital_id = db.Column(db.Integer, db.ForeignKey('hospitals.id'), nullable=True)
     abha_number = db.Column(db.String(50), nullable=True)
@@ -3043,15 +3044,42 @@ def hospital_admin_profile():
         db.session.rollback()
         return jsonify({'success': False, 'message': str(e)}), 500
 
+def get_admin_hospital_ids(user):
+    """
+    Returns a list of integer hospital IDs associated with this hospital admin.
+    Handles multiple branches or duplicate registrations sharing the same email/phone/facility.
+    """
+    if not user or not user.hospital_id:
+        return []
+    try:
+        raw_id = int(user.hospital_id)
+        current_h = Hospital.query.get(raw_id)
+        if current_h:
+            conds = [Hospital.id == raw_id]
+            if current_h.email:
+                conds.append(Hospital.email == current_h.email)
+            if current_h.phone:
+                conds.append(Hospital.phone == current_h.phone)
+            matching = Hospital.query.filter(db.or_(*conds)).all()
+            return [h.id for h in matching]
+        return [raw_id]
+    except Exception as e:
+        print(f"Error in get_admin_hospital_ids: {e}")
+        try:
+            return [int(user.hospital_id)]
+        except Exception:
+            return []
+
 @app.route('/api/hospital/departments', methods=['GET', 'POST'])
 @hospital_admin_required
 def hospital_departments():
     """List or add departments for this hospital"""
     try:
         user = User.query.get(session['user_id'])
+        h_ids = get_admin_hospital_ids(user)
         h_id = user.hospital_id
         if request.method == 'GET':
-            depts = Department.query.filter_by(hospital_id=h_id).all()
+            depts = Department.query.filter(Department.hospital_id.in_(h_ids)).all() if h_ids else []
             return jsonify({
                 'success': True,
                 'departments': [{'id': d.id, 'name': d.name, 'description': d.description} for d in depts]
@@ -3076,9 +3104,10 @@ def hospital_doctors():
     """List or register doctors under this hospital"""
     try:
         user = User.query.get(session['user_id'])
+        h_ids = get_admin_hospital_ids(user)
         h_id = user.hospital_id
         if request.method == 'GET':
-            docs = Doctor.query.filter_by(hospital_id=h_id).all()
+            docs = Doctor.query.filter(Doctor.hospital_id.in_(h_ids)).all() if h_ids else []
             result = []
             for d in docs:
                 dept_name = d.department.name if d.department else 'General'
@@ -3133,9 +3162,9 @@ def hospital_appointments():
     """List inbound appointment requests for this hospital"""
     try:
         user = User.query.get(session['user_id'])
-        h_id = user.hospital_id if user else None
-        if h_id:
-            apts = Appointment.query.filter_by(hospital_id=h_id).order_by(Appointment.created_at.desc()).all()
+        h_ids = get_admin_hospital_ids(user)
+        if h_ids:
+            apts = Appointment.query.filter(Appointment.hospital_id.in_(h_ids)).order_by(Appointment.created_at.desc()).all()
         else:
             apts = Appointment.query.order_by(Appointment.created_at.desc()).all()
         
@@ -3349,22 +3378,24 @@ def hospital_reject_appointment(appointment_id):
 @app.route('/api/hospital/queue/<int:doctor_id>', methods=['GET'])
 @login_required
 def hospital_get_queue(doctor_id):
-    """Get live queue telemetry and full patient queue list for a doctor"""
+    """Get live queue telemetry and full patient queue list for a doctor filtered by date"""
     try:
         doc = Doctor.query.get(doctor_id)
         if not doc:
             return jsonify({'success': False, 'message': 'Doctor not found'}), 404
         
-        today_str = datetime.utcnow().strftime('%Y-%m-%d')
-        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=today_str).first()
+        target_date = request.args.get('date') or datetime.utcnow().strftime('%Y-%m-%d')
+        
+        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=target_date).first()
         if not tq:
-            tq = TokenQueue(hospital_id=doc.hospital_id, doctor_id=doctor_id, queue_date=today_str, current_token=1, total_tokens=1, status='active')
+            tq = TokenQueue(hospital_id=doc.hospital_id, doctor_id=doctor_id, queue_date=target_date, current_token=1, total_tokens=1, status='active')
             db.session.add(tq)
             db.session.commit()
 
-        # Query all appointments for this doctor (ordered by token_number asc, id asc)
+        # Query all appointments for this doctor on target_date (ordered by token_number asc, id asc)
         all_apts = Appointment.query.filter(
             Appointment.doctor_id == doctor_id,
+            Appointment.appointment_date == target_date,
             Appointment.status.in_(['accepted', 'pending', 'completed'])
         ).order_by(Appointment.token_number.asc(), Appointment.id.asc()).all()
 
@@ -3394,25 +3425,25 @@ def hospital_get_queue(doctor_id):
                 'patient_phone': p.phone if p and p.phone else 'N/A',
                 'patient_email': p.email if p and p.email else 'N/A',
                 'patient_age': p.age if p and p.age else 'N/A',
-                'patient_gender': getattr(p, 'gender', 'N/A') if getattr(p, 'gender', None) else 'N/A',
+                'patient_gender': getattr(p, 'gender', 'Male') if getattr(p, 'gender', None) else 'Male',
                 'patient_abha': p.abha_number or p.abha_address if p and (p.abha_number or p.abha_address) else 'ABHA Unlinked',
                 'token_number': tok,
                 'slot_time': a.slot_time or '10:00 AM',
-                'appointment_date': a.appointment_date or today_str,
+                'appointment_date': a.appointment_date or target_date,
                 'issue_description': a.issue_description or 'General OPD Consultation & Routine Checkup',
                 'appointment_status': a.status,
                 'queue_status': q_status,
                 'created_at': a.created_at.strftime('%Y-%m-%d %H:%M') if a.created_at else ''
             }
 
-            if tok == tq.current_token and not currently_serving_patient:
+            if tok == tq.current_token and q_status == 'serving' and not currently_serving_patient:
                 currently_serving_patient = p_data
 
             patient_queue.append(p_data)
 
         # Update total tokens in queue
         max_tok = max([a.token_number or 1 for a in all_apts], default=tq.current_token)
-        tq.total_tokens = max(tq.total_tokens, max_tok)
+        tq.total_tokens = max(tq.total_tokens, max_tok, len(all_apts), 1)
         db.session.commit()
 
         return jsonify({
@@ -3422,6 +3453,7 @@ def hospital_get_queue(doctor_id):
                 'doctor_name': doc.name,
                 'department_name': doc.department.name if doc.department else doc.specialization,
                 'hospital_name': doc.hospital.name if doc.hospital else 'Hospital OPD',
+                'queue_date': target_date,
                 'current_token': tq.current_token,
                 'next_token': tq.current_token + 1,
                 'total_tokens': tq.total_tokens,
@@ -3438,12 +3470,13 @@ def hospital_get_queue(doctor_id):
 @app.route('/api/hospital/queue/<int:doctor_id>/call-next', methods=['POST'])
 @hospital_admin_required
 def hospital_queue_call_next(doctor_id):
-    """Call next patient token (e.g. 27 -> 28)"""
+    """Call next patient token for doctor on selected date"""
     try:
-        today_str = datetime.utcnow().strftime('%Y-%m-%d')
-        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=today_str).first()
+        data = request.get_json(silent=True) or {}
+        target_date = data.get('date') or request.args.get('date') or datetime.utcnow().strftime('%Y-%m-%d')
+        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=target_date).first()
         if not tq:
-            return jsonify({'success': False, 'message': 'No active queue for doctor today'}), 404
+            return jsonify({'success': False, 'message': 'No active queue for doctor on selected date'}), 404
         
         tq.current_token += 1
         db.session.commit()
@@ -3451,6 +3484,7 @@ def hospital_queue_call_next(doctor_id):
         # Check if approaching patient exists and send alert
         next_patient_apt = Appointment.query.filter_by(
             doctor_id=doctor_id,
+            appointment_date=target_date,
             token_number=tq.current_token
         ).first()
 
@@ -3474,20 +3508,21 @@ def hospital_queue_call_next(doctor_id):
 @app.route('/api/hospital/queue/<int:doctor_id>/call-token/<int:token_num>', methods=['POST'])
 @hospital_admin_required
 def hospital_queue_call_specific_token(doctor_id, token_num):
-    """Directly call a specific patient token from the queue"""
+    """Directly call a specific patient token from the queue on selected date"""
     try:
-        today_str = datetime.utcnow().strftime('%Y-%m-%d')
-        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=today_str).first()
+        data = request.get_json(silent=True) or {}
+        target_date = data.get('date') or request.args.get('date') or datetime.utcnow().strftime('%Y-%m-%d')
+        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=target_date).first()
         if not tq:
             doc = Doctor.query.get(doctor_id)
-            tq = TokenQueue(hospital_id=doc.hospital_id, doctor_id=doctor_id, queue_date=today_str, current_token=token_num, total_tokens=max(token_num, 1), status='active')
+            tq = TokenQueue(hospital_id=doc.hospital_id, doctor_id=doctor_id, queue_date=target_date, current_token=token_num, total_tokens=max(token_num, 1), status='active')
             db.session.add(tq)
         else:
             tq.current_token = token_num
         db.session.commit()
 
         # Alert patient if email exists
-        apt = Appointment.query.filter_by(doctor_id=doctor_id, token_number=token_num).first()
+        apt = Appointment.query.filter_by(doctor_id=doctor_id, appointment_date=target_date, token_number=token_num).first()
         if apt and apt.patient and apt.patient.email:
             send_email_async(
                 apt.patient.email,
@@ -3508,10 +3543,11 @@ def hospital_queue_call_specific_token(doctor_id, token_num):
 @app.route('/api/hospital/queue/<int:doctor_id>/skip', methods=['POST'])
 @hospital_admin_required
 def hospital_queue_skip(doctor_id):
-    """Skip current token in queue"""
+    """Skip current token in queue on selected date"""
     try:
-        today_str = datetime.utcnow().strftime('%Y-%m-%d')
-        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=today_str).first()
+        data = request.get_json(silent=True) or {}
+        target_date = data.get('date') or request.args.get('date') or datetime.utcnow().strftime('%Y-%m-%d')
+        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=target_date).first()
         if not tq:
             return jsonify({'success': False, 'message': 'No active queue'}), 404
         tq.current_token += 1
@@ -3524,14 +3560,32 @@ def hospital_queue_skip(doctor_id):
 @app.route('/api/hospital/queue/<int:doctor_id>/complete/<int:appointment_id>', methods=['POST'])
 @hospital_admin_required
 def hospital_queue_complete_appointment(doctor_id, appointment_id):
-    """Mark an appointment as completed from the live queue"""
+    """Mark an appointment as completed from the live queue and advance token"""
     try:
         apt = Appointment.query.get(appointment_id)
         if not apt:
             return jsonify({'success': False, 'message': 'Appointment not found'}), 404
         apt.status = 'completed'
+        
+        # Advance token if completing currently serving token
+        tq = TokenQueue.query.filter_by(doctor_id=doctor_id, queue_date=apt.appointment_date).first()
+        if tq and tq.current_token == apt.token_number:
+            next_apt = Appointment.query.filter(
+                Appointment.doctor_id == doctor_id,
+                Appointment.appointment_date == apt.appointment_date,
+                Appointment.token_number > tq.current_token,
+                Appointment.status == 'accepted'
+            ).order_by(Appointment.token_number.asc()).first()
+            if next_apt:
+                tq.current_token = next_apt.token_number
+            else:
+                tq.current_token += 1
+                
         db.session.commit()
         return jsonify({'success': True, 'message': f'Consultation for Token #{apt.token_number} marked completed.'})
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'message': str(e)}), 500
     except Exception as e:
         db.session.rollback()
         return jsonify({'success': False, 'message': str(e)}), 500
@@ -4527,15 +4581,25 @@ def patient_live_queue():
     try:
         user_id = session['user_id']
         today_str = datetime.utcnow().strftime('%Y-%m-%d')
+        # Check today's accepted appointment first, fallback to upcoming accepted appointment
         apt = Appointment.query.filter_by(
             patient_id=user_id,
+            appointment_date=today_str,
             status='accepted'
-        ).order_by(Appointment.created_at.desc()).first()
+        ).order_by(Appointment.token_number.asc()).first()
+
+        if not apt:
+            apt = Appointment.query.filter_by(
+                patient_id=user_id,
+                status='accepted'
+            ).order_by(Appointment.appointment_date.asc(), Appointment.token_number.asc()).first()
 
         if not apt or not apt.token_number:
             return jsonify({'success': True, 'has_active_token': False, 'message': 'No active tokens in queue today'})
 
-        tq = TokenQueue.query.filter_by(doctor_id=apt.doctor_id).order_by(TokenQueue.id.desc()).first()
+        tq = TokenQueue.query.filter_by(doctor_id=apt.doctor_id, queue_date=apt.appointment_date).first()
+        if not tq:
+            tq = TokenQueue.query.filter_by(doctor_id=apt.doctor_id).order_by(TokenQueue.id.desc()).first()
         current_token = tq.current_token if tq else 1
         patients_ahead = max(0, apt.token_number - current_token)
 
@@ -5106,6 +5170,8 @@ def n8n_voice_agent_proxy():
         return jsonify({'ok': False, 'error': 'Send message or text in the POST body.'}), 400
 
     # Load Gemini API keys from environment
+    from dotenv import load_dotenv
+    load_dotenv(override=True)
     gemini_keys = [k.strip() for k in os.getenv('GEMINI_API_KEYS', '').split(',') if k.strip()]
     single_key = os.getenv('GEMINI_API_KEY') or os.getenv('GOOGLE_API_KEY')
     if single_key and single_key not in gemini_keys:
@@ -5145,7 +5211,7 @@ Return ONLY the conversational answer text without asterisks (*), markdown forma
 
     for i, key in enumerate(gemini_keys):
         try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key={key}"
             payload = {
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.7, "maxOutputTokens": 700}
@@ -5197,7 +5263,7 @@ Return ONLY the conversational answer text without asterisks (*), markdown forma
         'ok': True,
         'text': reply_text,
         'language': effective_lang,
-        'provider': 'gemini-2.5-flash',
+        'provider': 'gemini-3.6-flash',
         'audioBase64': audio_base64,
         'audioMimeType': audio_mime,
         'message': 'Decode audioBase64 in your frontend and play it. Text is always returned.'

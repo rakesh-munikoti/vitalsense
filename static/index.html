@@ -559,6 +559,93 @@
         }
 
         /* Stat Telemetry Cards */
+        /* Vitals Dashboard Glassmorphism Styles (Website Theme) */
+        .dashboard-vitals-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 900px) {
+            .dashboard-vitals-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        .vital-metric-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(10, 14, 26, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 22px;
+            padding: 24px 18px;
+            text-align: center;
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+                inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.2),
+                0 0 25px rgba(0, 217, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .vital-metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+        }
+        .vital-metric-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 217, 255, 0.55);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.6),
+                inset 0 1px 1.5px rgba(255, 255, 255, 0.5),
+                0 0 35px rgba(0, 217, 255, 0.25);
+        }
+        .vital-input {
+            width: 100%;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(10, 14, 28, 0.6) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-radius: 12px !important;
+            color: #FFFFFF !important;
+            padding: 0 16px !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            box-sizing: border-box !important;
+            outline: none !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+            transition: all 0.25s ease !important;
+        }
+        .vital-input:focus {
+            border-color: rgba(0, 217, 255, 0.7) !important;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(10, 14, 28, 0.8) !important;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+        }
+        .vital-tip-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%), rgba(14, 20, 36, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-left: 4px solid #10B981;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            transition: all 0.25s ease;
+            box-sizing: border-box;
+        }
+        .vital-tip-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        }
+
         .stat-card {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%), rgba(14, 20, 36, 0.7);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1536,6 +1623,16 @@
         <div class="nav-menu" id="roleNavMenu"></div>
 
         <div class="navbar-right" style="display: flex; align-items: center; gap: 10px;">
+            <!-- User Name Display -->
+            <span id="navUsername" style="font-size: 13.5px; font-weight: 700; color: #CBD5E1; padding: 0 4px;"></span>
+
+            <!-- Download PDF Quick Action (for Patient) -->
+            <button id="navDownloadPdfBtn" class="metal-btn" onclick="downloadPrescriptionPdf(currentLang || 'en')"
+                style="padding: 6px 14px; font-size: 12px; font-weight: 700; color: #FFFFFF; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;"
+                title="Download Medical Summary PDF">
+                <i data-lucide="file-text" class="icon-xs"></i> <span>Download PDF</span>
+            </button>
+
             <!-- Separate Profile Button -->
             <button id="navSeparateProfileBtn" class="nav-profile-btn" onclick="showSection('user-profile')">
                 <i data-lucide="user" class="icon-sm"></i>
@@ -1571,8 +1668,297 @@
         <!-- Trigger) | Adherence | RAG Assistant | ABHA & Schemes   -->
         <!-- ======================================================== -->
 
-        <!-- USER SECTION 0: HOME PAGE (DEFAULT UPON LOGIN) -->
-        <div id="user-home" class="section-view active">
+        <!-- USER SECTION: DASHBOARD (VITALS & HEALTH STATUS) -->
+        <div id="user-dashboard" class="section-view active">
+            <!-- Top 4 Glassmorphic Metric Cards -->
+            <div class="grid-4" style="margin-bottom: 24px;">
+                <!-- Heart Rate Card -->
+                <div class="vital-metric-card">
+                    <div style="width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 0, 110, 0.12); border: 1px solid rgba(255, 0, 110, 0.35); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(255, 0, 110, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                        <i data-lucide="heart" class="icon-sm" style="color: #FF006E;"></i>
+                    </div>
+                    <div id="vitalHeartRateVal" style="font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 800; color: #10B981; line-height: 1.05; margin-bottom: 6px; text-shadow: 0 0 20px rgba(16, 185, 129, 0.35);">79</div>
+                    <div style="font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase;">HEART RATE (BPM)</div>
+                </div>
+
+                <!-- SpO2 Card -->
+                <div class="vital-metric-card">
+                    <div style="width: 44px; height: 44px; border-radius: 14px; background: rgba(0, 217, 255, 0.12); border: 1px solid rgba(0, 217, 255, 0.35); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 217, 255, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                        <i data-lucide="wind" class="icon-sm" style="color: #00D9FF;"></i>
+                    </div>
+                    <div id="vitalSpO2Val" style="font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 800; color: #10B981; line-height: 1.05; margin-bottom: 6px; text-shadow: 0 0 20px rgba(16, 185, 129, 0.35);">90</div>
+                    <div style="font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase;">SPO2 (%)</div>
+                </div>
+
+                <!-- Stress Level Card -->
+                <div class="vital-metric-card">
+                    <div style="width: 44px; height: 44px; border-radius: 14px; background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.35); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                        <i data-lucide="smile" class="icon-sm" style="color: #A78BFA;"></i>
+                    </div>
+                    <div id="vitalStressLevelVal" style="font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 800; color: #10B981; line-height: 1.05; margin-bottom: 6px; text-shadow: 0 0 20px rgba(16, 185, 129, 0.35);">8</div>
+                    <div style="font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase;">STRESS LEVEL</div>
+                </div>
+
+                <!-- Health Score Card -->
+                <div class="vital-metric-card">
+                    <div style="width: 44px; height: 44px; border-radius: 14px; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(251, 191, 36, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                        <i data-lucide="star" class="icon-sm" style="color: #FBBF24;"></i>
+                    </div>
+                    <div id="vitalHealthScoreVal" style="font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 800; color: #10B981; line-height: 1.05; margin-bottom: 6px; text-shadow: 0 0 20px rgba(16, 185, 129, 0.35);">10</div>
+                    <div style="font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase;">HEALTH SCORE</div>
+                </div>
+            </div>
+
+            <!-- Two-Column Grid: Log Your Vitals & Today's Tips -->
+            <div class="dashboard-vitals-grid">
+                <!-- Left: Log Your Vitals Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon-badge">
+                                <i data-lucide="activity" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <div class="card-title" data-i18n="vitals_dash_title">Log Your Vitals</div>
+                                <div class="card-subtitle" data-i18n="vitals_dash_subtitle">Track your health metrics in real-time</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="logVitalsForm" onsubmit="handleLogVitalsSubmit(event)">
+                        <div class="form-group" style="margin-bottom: 18px;">
+                            <label style="font-size: 12.5px; font-weight: 700; color: #CBD5E1; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                                <i data-lucide="heart" class="icon-xs" style="color: #FF006E;"></i>
+                                <span data-i18n="vitals_hr_label">Heart Rate (bpm)</span>
+                            </label>
+                            <input type="number" id="inputHeartRate" class="vital-input" min="30" max="220" placeholder="e.g. 79" required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 18px;">
+                            <label style="font-size: 12.5px; font-weight: 700; color: #CBD5E1; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                                <i data-lucide="wind" class="icon-xs" style="color: #00D9FF;"></i>
+                                <span data-i18n="vitals_spo2_label">SpO2 (%)</span>
+                            </label>
+                            <input type="number" id="inputSpO2" class="vital-input" min="50" max="100" placeholder="e.g. 90" required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 24px;">
+                            <label style="font-size: 12.5px; font-weight: 700; color: #CBD5E1; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                                <i data-lucide="smile" class="icon-xs" style="color: #A78BFA;"></i>
+                                <span data-i18n="vitals_stress_label">Stress Level (0-10)</span>
+                            </label>
+                            <input type="number" id="inputStressLevel" class="vital-input" min="0" max="10" placeholder="e.g. 8" required>
+                        </div>
+
+                        <button type="submit" id="btnLogVitals" class="metal-btn metal-btn-primary"
+                            style="width: 100%; height: 48px; border-radius: 14px; font-size: 14.5px; font-weight: 800; justify-content: center; box-shadow: 0 4px 20px rgba(0, 217, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);">
+                            <i data-lucide="check-circle" class="icon-sm"></i> <span data-i18n="btn_log_vitals">Log Vitals</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Today's Tips Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon-badge" style="background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.45); color: #FBBF24; box-shadow: 0 4px 14px rgba(251, 191, 36, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                                <i data-lucide="sparkles" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <div class="card-title" data-i18n="tips_title">Today's Tips</div>
+                                <div class="card-subtitle" data-i18n="tips_subtitle">Personalized AI recommendations based on your vitals</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Tip Items Container -->
+                    <div id="vitalsTipsContainer" style="display: flex; flex-direction: column; gap: 14px;">
+                        <!-- Dynamically filled with personalized health recommendations -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- USER SECTION: WELLNESS HUB (RECOMMENDATIONS) -->
+        <div id="user-wellness" class="section-view">
+            <!-- Header Banner -->
+            <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                <div>
+                    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 10px; margin: 0 0 6px;">
+                        <span style="color: #00D9FF;"><i data-lucide="sparkles" class="icon-md"></i></span>
+                        <span data-i18n="nav_wellness">Wellness Hub</span>
+                    </h2>
+                    <p style="color: #94A3B8; font-size: 13.5px; margin: 0;">Personalized nutrition, cardiovascular exercise, and lifestyle recommendations based on your vitals</p>
+                </div>
+                <div>
+                    <button class="metal-btn metal-btn-primary" onclick="loadUserWellnessRecommendations()" style="font-weight: 700;">
+                        <i data-lucide="refresh-cw" class="icon-xs"></i> <span>Refresh Recommendations</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Columns Grid -->
+            <div class="grid-3" style="align-items: start;">
+                <!-- Column 1: Diet Recommendations -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon-badge" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #10B981; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                                <i data-lucide="utensils" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <div class="card-title" data-i18n="diet_rec_title">Diet Recommendations</div>
+                                <div class="card-subtitle">Nutritional guidance for optimal health</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="dietRecommendationsList" style="display: flex; flex-direction: column; gap: 14px;">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 2: Exercise Suggestions -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon-badge" style="background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.4); color: #F59E0B; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                                <i data-lucide="flame" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <div class="card-title" data-i18n="exercise_sugg_title">Exercise Suggestions</div>
+                                <div class="card-subtitle">Activity plans tailored to your vitals</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="exerciseSuggestionsList" style="display: flex; flex-direction: column; gap: 14px;">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 3: Lifestyle Tips -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon-badge" style="background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.4); color: #A78BFA; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                                <i data-lucide="heart-handshake" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <div class="card-title" data-i18n="lifestyle_tips_title">Lifestyle Tips</div>
+                                <div class="card-subtitle">Habits to reduce stress &amp; sleep better</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="lifestyleTipsList" style="display: flex; flex-direction: column; gap: 14px;">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- USER SECTION: ANALYTICS (HEALTH TRENDS & CHART) -->
+        <div id="user-analytics" class="section-view">
+            <!-- Main Health Trends & Analytics Card -->
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+                    <div class="card-title-group">
+                        <div class="card-icon-badge">
+                            <i data-lucide="line-chart" class="icon-sm"></i>
+                        </div>
+                        <div>
+                            <div class="card-title" data-i18n="analytics_title">Health Trends &amp; Analytics</div>
+                            <div class="card-subtitle" data-i18n="analytics_subtitle">Visualizing historical vitals over time and physiological patterns</div>
+                        </div>
+                    </div>
+                    <button class="metal-btn metal-btn-primary" onclick="loadUserAnalytics()" style="font-weight: 700;">
+                        <i data-lucide="refresh-cw" class="icon-xs"></i> <span>Refresh Analytics</span>
+                    </button>
+                </div>
+
+                <!-- 3 Summary Average Metric Cards -->
+                <div class="grid-3" style="margin-bottom: 24px;">
+                    <!-- Avg Heart Rate -->
+                    <div class="vital-metric-card" style="padding: 20px 14px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;" data-i18n="avg_hr_label">AVERAGE HEART RATE</div>
+                        <div id="analyticsAvgHr" style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 800; color: #10B981; line-height: 1.05; text-shadow: 0 0 20px rgba(16, 185, 129, 0.35);">80</div>
+                    </div>
+
+                    <!-- Avg SpO2 -->
+                    <div class="vital-metric-card" style="padding: 20px 14px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;" data-i18n="avg_spo2_label">AVERAGE SPO2</div>
+                        <div id="analyticsAvgSpO2" style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 800; color: #10B981; line-height: 1.05; text-shadow: 0 0 20px rgba(16, 185, 129, 0.35);">92</div>
+                    </div>
+
+                    <!-- Avg Stress -->
+                    <div class="vital-metric-card" style="padding: 20px 14px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;" data-i18n="avg_stress_label">AVERAGE STRESS</div>
+                        <div id="analyticsAvgStress" style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 800; color: #10B981; line-height: 1.05; text-shadow: 0 0 20px rgba(16, 185, 129, 0.35);">7</div>
+                    </div>
+                </div>
+
+                <!-- Custom Chart Legend Matching Reference -->
+                <div style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; font-size: 12px; font-weight: 600;">
+                    <div style="display: inline-flex; align-items: center; gap: 6px; color: #FCA5A5;">
+                        <span style="width: 14px; height: 3px; background: #EF4444; border-radius: 2px;"></span>
+                        <span>Heart Rate (bpm)</span>
+                    </div>
+                    <div style="display: inline-flex; align-items: center; gap: 6px; color: #7DD3FC;">
+                        <span style="width: 14px; height: 3px; background: #00D9FF; border-radius: 2px;"></span>
+                        <span>SpO2 (%)</span>
+                    </div>
+                    <div style="display: inline-flex; align-items: center; gap: 6px; color: #86EFAC;">
+                        <span style="width: 14px; height: 3px; background: #10B981; border-radius: 2px;"></span>
+                        <span>Stress Level</span>
+                    </div>
+                </div>
+
+                <!-- Canvas Chart Container with Frosted Glass Border -->
+                <div style="position: relative; height: 360px; width: 100%; background: rgba(5, 10, 20, 0.55); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 16px 12px; box-sizing: border-box;">
+                    <canvas id="analyticsVitalsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Bottom Two Cards: Weekly Summary & Health Goals -->
+            <div class="grid-2">
+                <!-- Weekly Summary Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon-badge" style="background: rgba(0, 217, 255, 0.15); border-color: rgba(0, 217, 255, 0.4); color: #00D9FF; box-shadow: 0 4px 14px rgba(0, 217, 255, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                                <i data-lucide="bar-chart-2" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <div class="card-title" data-i18n="weekly_summary_title">Weekly Summary</div>
+                                <div class="card-subtitle">Aggregated vitals log count &amp; stability</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="analyticsWeeklySummaryContainer" style="display: flex; flex-direction: column; gap: 12px;">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Health Goals Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon-badge" style="background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #EF4444; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+                                <i data-lucide="target" class="icon-sm"></i>
+                            </div>
+                            <div>
+                                <div class="card-title" data-i18n="health_goals_title">Health Goals</div>
+                                <div class="card-subtitle">Active targets driven by your historical vitals</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="analyticsHealthGoalsContainer" style="display: flex; flex-direction: column; gap: 10px;">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- USER SECTION 0: HOME PAGE -->
+        <div id="user-home" class="section-view">
             <!-- Center Hero Component without background box -->
             <div class="hero-frame-container">
                 <h1
@@ -1598,125 +1984,17 @@
                     </div>
                 </div>
 
-                <!-- Center Liquid Glass Action Button -->
-                <div style="display: flex; justify-content: center; gap: 14px;">
-                    <button class="liquid-center-btn" onclick="showSection('user-book-appointment')"
+                <!-- Center Liquid Glass Action Button (Patients only) -->
+                <div id="heroActionBtnWrap" style="display: flex; justify-content: center; gap: 14px;">
+                    <button class="liquid-center-btn" id="heroPrescriptionBtn" onclick="showSection('user-prescription')"
                         style="min-width: 160px; height: 46px; font-size: 14px;">
-                        <span data-i18n="btn_book_apt_hero">Book Appointment ➔</span>
+                        <span data-i18n="nav_prescription">View Prescriptions ➔</span>
+                    </button>
+                    <button class="liquid-center-btn" onclick="showSection('user-rag')"
+                        style="min-width: 160px; height: 46px; font-size: 14px; border-color: rgba(0,217,255,0.4); background: rgba(0,217,255,0.08);">
+                        <span data-i18n="nav_rag">AI Health Assistant ➔</span>
                     </button>
                 </div>
-            </div>
-        </div>
-
-        <!-- USER SECTION 1: BOOK APPOINTMENT -->
-        <div id="user-book-appointment" class="section-view section-view-centered"
-            style="flex-direction: column; align-items: center;">
-            <!-- Beautiful Confirmed Appointment Pass Card (Appears dynamically upon booking) -->
-            <div id="userBookedAppointmentResultCard"
-                style="display: none; width: 100%; max-width: 780px; margin-bottom: 24px; animation: modalFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);">
-            </div>
-
-            <div class="card" id="userBookAppointmentFormCard" style="width: 100%; max-width: 780px; margin: 0;">
-                <div class="card-header"
-                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                    <div class="card-title-group">
-                        <div class="card-icon-badge"><i data-lucide="calendar-plus" class="icon-sm"></i></div>
-                        <div>
-                            <div class="card-title" data-i18n="book_title">Book Hospital Consultation</div>
-                            <div class="card-subtitle" data-i18n="book_subtitle">Select an approved hospital, specialty
-                                department, doctor, and date</div>
-                        </div>
-                    </div>
-                    <button type="button" class="liquid-center-btn" onclick="speakBookingInstructions(this)"
-                        style="min-width: auto; height: 32px; padding: 0 12px; font-size: 11.5px; display: inline-flex; align-items: center; gap: 6px;"
-                        title="Listen to audio guidance">
-                        <i data-lucide="volume-2" class="icon-xs"></i> <span data-i18n="voice_guide_btn">Voice
-                            Guide</span>
-                    </button>
-                </div>
-
-                <form onsubmit="handleUserBookAppointment(event)">
-                    <div class="form-group">
-                        <label><i data-lucide="building-2" class="icon-xs"></i> <span
-                                data-i18n="label_select_hospital">Select Approved Hospital</span></label>
-                        <select id="userBookHospitalSelect" onchange="onUserHospitalChange()" required></select>
-                    </div>
-
-                    <div class="grid-2">
-                        <div class="form-group">
-                            <label><i data-lucide="layers" class="icon-xs"></i> <span
-                                    data-i18n="label_department">Department</span></label>
-                            <select id="userBookDeptSelect" onchange="onUserDeptChange()" required></select>
-                        </div>
-                        <div class="form-group">
-                            <label><i data-lucide="stethoscope" class="icon-xs"></i> <span
-                                    data-i18n="label_doctor">Specialist Doctor</span></label>
-                            <select id="userBookDoctorSelect" onchange="fetchDoctorAvailableSlots()" required></select>
-                        </div>
-                    </div>
-
-                    <div class="grid-2">
-                        <div class="form-group">
-                            <label><i data-lucide="calendar" class="icon-xs"></i> <span
-                                    data-i18n="label_appointment_date">Appointment Date</span></label>
-                            <input type="date" id="userBookDate" onchange="fetchDoctorAvailableSlots()" required>
-                        </div>
-                        <div class="form-group">
-                            <label><i data-lucide="clock" class="icon-xs"></i> <span
-                                    data-i18n="label_slot_time">Consultation Slot Time</span></label>
-                            <select id="userBookSlot" required></select>
-                        </div>
-                    </div>
-
-                    <!-- Live Slot Availability & Timing Suggestions Box -->
-                    <div id="userSlotAvailabilityBox"
-                        style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <div
-                                style="font-size: 12px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;">
-                                <i data-lucide="calendar-check" class="icon-xs" style="vertical-align: middle;"></i>
-                                <span data-i18n="label_doctor_opd_timings">Doctor &amp; OPD Timings</span>
-                            </div>
-                            <div id="userDoctorTimingBadge" style="font-size: 11px; color: #34D399; font-weight: 600;">
-                                Mon - Sat (08:00 AM - 08:00 PM)</div>
-                        </div>
-
-                        <div id="userSlotConflictAlert"
-                            style="display: none; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px; color: #FCA5A5;">
-                            <!-- Dynamic conflict message & suggested slots -->
-                        </div>
-
-                        <div style="font-size: 11px; color: #94A3B8; margin-bottom: 6px;"
-                            data-i18n="label_available_timings">Available Timings (Click to pick):</div>
-                        <div id="userAvailableSlotsChips" style="display: flex; flex-wrap: wrap; gap: 6px;">
-                            <span style="font-size: 12px; color: var(--text-muted);">Select doctor and date to view live
-                                slots...</span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                            <label style="margin-bottom: 0;"><i data-lucide="file-text" class="icon-xs"></i> <span
-                                    data-i18n="label_symptoms_reason">Reason for Consultation / Symptoms</span></label>
-                            <button type="button" id="voiceSymptomsMicBtn" onclick="toggleVoiceSymptomsInput(this)"
-                                class="metal-btn"
-                                style="padding: 4px 10px; font-size: 11px; color: #38BDF8; border-color: rgba(56,189,248,0.35); display: inline-flex; align-items: center; gap: 5px;"
-                                title="Speak symptoms via microphone">
-                                <i data-lucide="mic" class="icon-xs"></i> <span data-i18n="speak_symptoms">Speak
-                                    Symptoms</span>
-                            </button>
-                        </div>
-                        <textarea id="userBookReason" rows="2" data-i18n-placeholder="placeholder_symptoms"
-                            placeholder="Describe symptoms or reasons for visit..." required></textarea>
-                    </div>
-
-                    <button type="submit" class="metal-btn metal-btn-primary" style="width: 100%; height: 46px;">
-                        <i data-lucide="check-circle" class="icon-sm"></i> <span
-                            data-i18n="btn_confirm_appointment">Confirm Appointment &amp; Allocate Live Token</span>
-                    </button>
-                </form>
             </div>
         </div>
 
@@ -1728,8 +2006,7 @@
                         <div class="card-icon-badge"><i data-lucide="map-pin" class="icon-sm"></i></div>
                         <div>
                             <div class="card-title" data-i18n="nearby_title">Find Nearby Hospitals</div>
-                            <div class="card-subtitle" data-i18n="nearby_subtitle">OpenStreetMap geolocation, nearby
-                                hospital locator &amp; instant appointment booking</div>
+                            <div class="card-subtitle" data-i18n="nearby_subtitle">OpenStreetMap geolocation and nearby hospital locator</div>
                         </div>
                     </div>
                 </div>
@@ -1830,72 +2107,6 @@
             </div>
         </div>
 
-        <!-- USER SECTION 4: ADHERENCE -->
-        <div id="user-adherence" class="section-view">
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-title-group">
-                        <div class="card-icon-badge" style="background:rgba(16,185,129,0.15);color:#34D399;"><i
-                                data-lucide="calendar-check" class="icon-sm"></i></div>
-                        <div>
-                            <div class="card-title" data-i18n="adh_title">Prescription Dose Box Adherence</div>
-                            <div class="card-subtitle" data-i18n="adh_subtitle">Interactive 7-day dose blocks for each
-                                prescribed medicine</div>
-                        </div>
-                    </div>
-
-                    <!-- Legend -->
-                    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 11.5px;">
-                        <span
-                            style="display: inline-flex; align-items: center; gap: 6px; color: #34D399; font-weight: 600;">
-                            <span
-                                style="width: 12px; height: 12px; border-radius: 4px; background: #10B981; display: inline-block; box-shadow: 0 0 8px rgba(16,185,129,0.6);"></span>
-                            <span data-i18n="adh_legend_taken">Taken (✓)</span>
-                        </span>
-                        <span
-                            style="display: inline-flex; align-items: center; gap: 6px; color: #FBBF24; font-weight: 600;">
-                            <span
-                                style="width: 12px; height: 12px; border-radius: 4px; background: #F59E0B; display: inline-block;"></span>
-                            <span data-i18n="adh_legend_partial">Partial (⏳)</span>
-                        </span>
-                        <span
-                            style="display: inline-flex; align-items: center; gap: 6px; color: #F87171; font-weight: 600;">
-                            <span
-                                style="width: 12px; height: 12px; border-radius: 4px; background: #EF4444; display: inline-block;"></span>
-                            <span data-i18n="adh_legend_missed">Missed (✗)</span>
-                        </span>
-                    </div>
-                </div>
-
-                <div class="grid-3" style="margin-bottom: 24px;">
-                    <div
-                        style="background:rgba(16,185,129,0.1);padding:18px;border-radius:14px;border:1px solid rgba(16,185,129,0.3);text-align:center;">
-                        <div style="font-size:11px;color:#94A3B8;" data-i18n="adh_score_label">WEEKLY ADHERENCE SCORE
-                        </div>
-                        <div style="font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:800;color:#34D399;"
-                            id="userAdherenceScore">100%</div>
-                    </div>
-                    <div
-                        style="background:rgba(0,217,255,0.1);padding:18px;border-radius:14px;border:1px solid rgba(0,217,255,0.3);text-align:center;">
-                        <div style="font-size:11px;color:#94A3B8;" data-i18n="adh_taken_label">DOSES TAKEN</div>
-                        <div style="font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:800;color:#00D9FF;"
-                            id="userDosesTaken">0</div>
-                    </div>
-                    <div
-                        style="background:rgba(239,68,68,0.1);padding:18px;border-radius:14px;border:1px solid rgba(239,68,68,0.3);text-align:center;">
-                        <div style="font-size:11px;color:#94A3B8;" data-i18n="adh_missed_label">DOSES MISSED</div>
-                        <div style="font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:800;color:#F87171;"
-                            id="userDosesMissed">0</div>
-                    </div>
-                </div>
-
-                <!-- 7-Day Box Matrix -->
-                <div id="userDoseBoxesContainer" style="overflow-x: auto; padding-bottom: 8px;">
-                    <!-- Dynamically populated -->
-                </div>
-            </div>
-        </div>
-
         <!-- USER SECTION 5: RAG ASSISTANT — 3D Robot only here, not on landing page -->
         <div id="user-rag" class="section-view">
             <!-- Spline 3D Robot — darken blend removes white bg, shows dark robot on dark page -->
@@ -1945,10 +2156,7 @@
 
                             <!-- Quick Action Chips (Including In-Chat Appointment Booking) -->
                             <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-                                <button type="button" class="liquid-center-btn" onclick="startInChatAppointmentBooking()"
-                                    style="height: 28px; padding: 0 12px; font-size: 11px; font-weight: 700; color: #00D9FF; border-color: rgba(0,217,255,0.35); background: rgba(0,217,255,0.08);">
-                                    <i data-lucide="calendar" class="icon-xs"></i> <span data-i18n="chat_booking_quick_chip">📅 Book Doctor Consultation</span>
-                                </button>
+
                                 <button type="button" class="liquid-center-btn" onclick="showSection('user-prescription')"
                                     style="height: 28px; padding: 0 12px; font-size: 11px; font-weight: 600; color: #38BDF8;">
                                     <i data-lucide="pill" class="icon-xs"></i> <span data-i18n="nav_prescription">Prescription</span>
@@ -2064,62 +2272,6 @@
                         <img id="ragImagePreviewSrc" src=""
                             style="width: 100%; border-radius: 12px; max-height: 70vh; object-fit: contain;">
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- USER SECTION 6: ABHA & SCHEMES -->
-        <div id="user-abha-schemes" class="section-view">
-            <div class="grid-2">
-                <!-- ABHA Card -->
-                <div class="card">
-                    <div class="card-header">
-                        <div class="card-title-group">
-                            <div class="card-icon-badge" style="background: rgba(139,92,246,0.15); color: #A78BFA;"><i
-                                    data-lucide="credit-card" class="icon-sm"></i></div>
-                            <div>
-                                <div class="card-title" data-i18n="abha_card_title">ABHA Digital Health Card</div>
-                                <div class="card-subtitle" data-i18n="abha_card_subtitle">Ayushman Bharat Digital Health
-                                    ID under ABDM</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div
-                        style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4338CA 100%); border: 1px solid rgba(167,139,250,0.4); border-radius: 16px; padding: 22px; color: #FFFFFF; margin-bottom: 18px;">
-                        <div
-                            style="display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #C7D2FE;">
-                            <span>NATIONAL HEALTH AUTHORITY • ABDM</span>
-                            <span style="color:#34D399;">● LINKED</span>
-                        </div>
-                        <div style="font-size: 11px; color: #A5B4FC;" data-i18n="abha_num_label">ABHA NUMBER</div>
-                        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 2px; margin: 4px 0 12px;"
-                            id="userAbhaNum">91-8273-1928-4920</div>
-                        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
-                            <div>
-                                <div style="font-size: 11px; color: #A5B4FC;" data-i18n="abha_addr_label">ABHA ADDRESS
-                                </div>
-                                <div style="font-weight: 600; font-size: 13px;" id="userAbhaAddr">rakesh@abdm</div>
-                            </div>
-                            <i data-lucide="qr-code" class="icon-lg"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Government Benefits & Schemes -->
-                <div class="card">
-                    <div class="card-header">
-                        <div class="card-title-group">
-                            <div class="card-icon-badge" style="background: rgba(16,185,129,0.15); color: #34D399;"><i
-                                    data-lucide="shield-check" class="icon-sm"></i></div>
-                            <div>
-                                <div class="card-title" data-i18n="schemes_title">Government Schemes &amp; PM-JAY</div>
-                                <div class="card-subtitle" data-i18n="schemes_subtitle">Ayushman Bharat PM-JAY and
-                                    national health insurance benefits</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="userSchemesList"></div>
                 </div>
             </div>
         </div>
@@ -2328,6 +2480,10 @@
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <label style="margin: 0; font-size: 12.5px; font-weight: 700; color: #CBD5E1;">Attending Specialist:</label>
                             <select id="adminQueueDoctorSelect" onchange="loadAdminQueueState(true)" style="width: auto; min-width: 240px;"></select>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <label style="margin: 0; font-size: 12.5px; font-weight: 700; color: #CBD5E1;">Date:</label>
+                            <input type="date" id="adminQueueDateSelect" value="2026-10-12" onchange="loadAdminQueueState(true)" style="padding: 6px 12px; font-size: 12.5px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #FFFFFF; font-weight: 600;">
                         </div>
                         <div style="display: flex; gap: 8px; align-items: center;">
                             <button class="liquid-center-btn" onclick="skipAdminToken()" title="Skip currently absent token" style="color: #F59E0B; border-color: rgba(245,158,11,0.4);">
@@ -3535,7 +3691,7 @@
 
     <!-- Clean Footer -->
     <footer class="app-footer">
-        <p>&copy; 2026 Vital Sense Health Platform &bull; Non-Diagnostic Healthcare Ecosystem</p>
+        <p>Vital Sense Health Platform</p>
     </footer>
 
     <!-- SVG Glass Filter from liquid-glass-button -->
@@ -3712,6 +3868,27 @@
                 'popular_hubs': 'Popular Hubs:',
                 'get_route': 'Route',
                 'book_appointment': 'Book Appointment',
+                'nav_dashboard': 'Dashboard',
+                'nav_wellness': 'Wellness Hub',
+                'nav_analytics': 'Analytics',
+                'analytics_title': 'Health Trends & Analytics',
+                'analytics_subtitle': 'Visualizing historical vitals over time and physiological patterns',
+                'avg_hr_label': 'AVERAGE HEART RATE',
+                'avg_spo2_label': 'AVERAGE SPO2',
+                'avg_stress_label': 'AVERAGE STRESS',
+                'weekly_summary_title': 'Weekly Summary',
+                'health_goals_title': 'Health Goals',
+                'diet_rec_title': 'Diet Recommendations',
+                'exercise_sugg_title': 'Exercise Suggestions',
+                'lifestyle_tips_title': 'Lifestyle Tips',
+                'vitals_dash_title': 'Log Your Vitals',
+                'vitals_dash_subtitle': 'Track your health metrics',
+                'vitals_hr_label': 'Heart Rate (bpm)',
+                'vitals_spo2_label': 'SpO2 (%)',
+                'vitals_stress_label': 'Stress Level (0-10)',
+                'btn_log_vitals': 'Log Vitals',
+                'tips_title': "Today's Tips",
+                'tips_subtitle': 'Personalized for you',
                 'nav_home': 'Home',
                 'nav_book_appointment': 'Book Appointment',
                 'nav_nearby_hospitals': 'Find Nearby Hospitals',
@@ -3848,6 +4025,27 @@
                 'popular_hubs': 'పాపులర్ హబ్‌లు:',
                 'get_route': 'మార్గం / రూట్',
                 'book_appointment': 'అపాయింట్‌మెంట్ బుక్ చేయండి',
+                'nav_dashboard': 'డ్యాష్‌బోర్డ్',
+                'nav_wellness': 'వెల్‌నెస్ హబ్',
+                'nav_analytics': 'విశ్లేషణలు',
+                'analytics_title': 'ఆరోగ్య పోకడలు & విశ్లేషణలు',
+                'analytics_subtitle': 'కాలక్రమేణా మీ ఆరోగ్య కొలతల మార్పులను చూడండి',
+                'avg_hr_label': 'సగటు హార్ట్ రేట్',
+                'avg_spo2_label': 'సగటు ఆక్సిజన్ SPO2',
+                'avg_stress_label': 'సగటు ఒత్తిడి',
+                'weekly_summary_title': 'వారపు సారాంశం',
+                'health_goals_title': 'ఆరోగ్య లక్ష్యాలు',
+                'diet_rec_title': 'ఆహార సూచనలు',
+                'exercise_sugg_title': 'వ్యాయామ సలహాలు',
+                'lifestyle_tips_title': 'జీవనశైలి చిట్కాలు',
+                'vitals_dash_title': 'మీ వైటల్స్ నమోదు చేయండి',
+                'vitals_dash_subtitle': 'మీ ఆరోగ్య కొలతలను ట్రాక్ చేయండి',
+                'vitals_hr_label': 'హార్ట్ రేట్ (bpm)',
+                'vitals_spo2_label': 'ఆక్సిజన్ SpO2 (%)',
+                'vitals_stress_label': 'ఒత్తిడి స్థాయి (0-10)',
+                'btn_log_vitals': 'వైటల్స్ సేవ్ చేయండి',
+                'tips_title': 'నేటి ఆరోగ్య సూచనలు',
+                'tips_subtitle': 'మీ కోసం వ్యక్తిగతీకరించిన సలహాలు',
                 'nav_home': 'హోమ్',
                 'nav_book_appointment': 'అపాయింట్‌మెంట్',
                 'nav_nearby_hospitals': 'ఆసుపత్రులు',
@@ -3984,6 +4182,27 @@
                 'popular_hubs': 'लोकप्रिय केंद्र:',
                 'get_route': 'रास्ता / रूट',
                 'book_appointment': 'अपॉइंटमेंट बुक करें',
+                'nav_dashboard': 'डैशबोर्ड',
+                'nav_wellness': 'वेलनेस हब',
+                'nav_analytics': 'एनालिटिक्स',
+                'analytics_title': 'स्वास्थ्य रुझान और विश्लेषण',
+                'analytics_subtitle': 'समय के साथ अपने स्वास्थ्य मेट्रिक्स का विज़ुअलाइज़ेशन',
+                'avg_hr_label': 'औसत हार्ट रेट',
+                'avg_spo2_label': 'औसत ऑक्सीजन SPO2',
+                'avg_stress_label': 'औसत तनाव',
+                'weekly_summary_title': 'साप्ताहिक सारांश',
+                'health_goals_title': 'स्वास्थ्य लक्ष्य',
+                'diet_rec_title': 'आहार सुझाव',
+                'exercise_sugg_title': 'व्यायाम सुझाव',
+                'lifestyle_tips_title': 'जीवनशैली युक्तियाँ',
+                'vitals_dash_title': 'अपने वाइटल्स दर्ज करें',
+                'vitals_dash_subtitle': 'अपने स्वास्थ्य मेट्रिक्स को ट्रैक करें',
+                'vitals_hr_label': 'हार्ट रेट (bpm)',
+                'vitals_spo2_label': 'ऑक्सीजन SpO2 (%)',
+                'vitals_stress_label': 'तनाव स्तर (0-10)',
+                'btn_log_vitals': 'वाइटल्स सेव करें',
+                'tips_title': 'आज के सुझाव',
+                'tips_subtitle': 'आपके लिए व्यक्तिगत सलाह',
                 'nav_home': 'होम',
                 'nav_book_appointment': 'अपॉइंटमेंट',
                 'nav_nearby_hospitals': 'अस्पताल',
@@ -4132,10 +4351,10 @@
             // Refresh current active view's dynamic content immediately in the newly chosen language
             const activeSec = document.querySelector('.section-view.active');
             const activeId = activeSec ? activeSec.id : '';
-            if (activeId === 'user-book-appointment') loadUserBookingOptions();
+            if (activeId === 'user-dashboard') loadUserVitalsDashboard();
+            if (activeId === 'user-wellness') loadUserWellnessRecommendations();
+            if (activeId === 'user-analytics') loadUserAnalytics();
             if (activeId === 'user-prescription') loadUserPrescriptions();
-            if (activeId === 'user-adherence') loadUserAdherence();
-            if (activeId === 'user-abha-schemes') loadUserAbhaAndSchemes();
             if (activeId === 'user-profile') loadUserProfile();
             if (activeId === 'user-nearby-hospitals') {
                 const searchResults = document.getElementById('userHospitalSearchResults');
@@ -4178,7 +4397,7 @@
             document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
-            const sec = document.getElementById(sectionId);
+            const sec = document.getElementById(sectionId) || document.getElementById('user-home');
             if (sec) sec.classList.add('active');
 
             const navBtn = Array.from(document.querySelectorAll('.nav-item')).find(b => b.getAttribute('onclick')?.includes(`'${sectionId}'`));
@@ -4216,11 +4435,11 @@
                     if (window.initSplineRobot) window.initSplineRobot();
                 }, 60);
             }
-            if (sectionId === 'user-book-appointment') loadUserBookingOptions();
+            if (sectionId === 'user-dashboard') loadUserVitalsDashboard();
+            if (sectionId === 'user-wellness') loadUserWellnessRecommendations();
+            if (sectionId === 'user-analytics') loadUserAnalytics();
             if (sectionId === 'user-nearby-hospitals') setTimeout(initUserHospitalMap, 100);
             if (sectionId === 'user-prescription') loadUserPrescriptions();
-            if (sectionId === 'user-adherence') loadUserAdherence();
-            if (sectionId === 'user-abha-schemes') loadUserAbhaAndSchemes();
             if (sectionId === 'user-profile') loadUserProfile();
             if (sectionId === 'admin-live-token') loadAdminQueueState();
             if (sectionId === 'admin-prescription') loadAdminAppointmentsAndPrescriptions();
@@ -4228,6 +4447,533 @@
             if (sectionId === 'admin-doctors') loadAdminDoctorsList();
             if (sectionId === 'admin-health-records') loadAdminHealthRecords();
             if (sectionId === 'super-admin-requests') loadSuperAdminRequests();
+        }
+
+        // ========================================================
+        // USER (PATIENT) DASHBOARD & VITALS CONTROLLER
+        // ========================================================
+
+        // ========================================================
+        // ANALYTICS & HEALTH TRENDS CHART CONTROLLER
+        // ========================================================
+
+        let vitalsAnalyticsChartInstance = null;
+
+        async function loadUserAnalytics() {
+            let vitals = [];
+            try {
+                const res = await fetch('/api/vitals', { credentials: 'include' });
+                vitals = await res.json();
+            } catch (err) { console.error("loadUserAnalytics error:", err); }
+
+            let labels = [];
+            let hrData = [];
+            let spo2Data = [];
+            let stressData = [];
+            let avgHr = 80, avgSpO2 = 92, avgStress = 7;
+            let totalReadings = 8;
+            let trend = 'Stable';
+
+            if (Array.isArray(vitals) && vitals.length > 0) {
+                totalReadings = vitals.length;
+                avgHr = Math.round(vitals.reduce((s, v) => s + (v.heartRate || 0), 0) / vitals.length);
+                avgSpO2 = Math.round(vitals.reduce((s, v) => s + (v.spo2 || 0), 0) / vitals.length);
+                avgStress = Math.round(vitals.reduce((s, v) => s + (v.stressLevel || 0), 0) / vitals.length);
+
+                // Take latest up to 8 readings in chronological order
+                const slice = vitals.slice(0, 8).reverse();
+                labels = slice.map((v, i) => `Reading ${i + 1}`);
+                hrData = slice.map(v => v.heartRate);
+                spo2Data = slice.map(v => v.spo2);
+                stressData = slice.map(v => v.stressLevel);
+
+                if (vitals.length > 1) {
+                    const newest = vitals[0];
+                    const oldest = vitals[vitals.length - 1];
+                    trend = (newest.stressLevel <= oldest.stressLevel && newest.spo2 >= oldest.spo2) ? 'Improving' : 'Monitor';
+                }
+            } else {
+                // Default baseline data matching reference screenshot
+                labels = ['Reading 1', 'Reading 2', 'Reading 3', 'Reading 4', 'Reading 5', 'Reading 6', 'Reading 7', 'Reading 8'];
+                hrData = [89, 89, 90, 56, 89, 67, 78, 79];
+                spo2Data = [98, 92, 94, 89, 90, 98, 90, 90];
+                stressData = [9, 7, 5, 4, 6, 4, 6, 7];
+                avgHr = 80;
+                avgSpO2 = 92;
+                avgStress = 7;
+            }
+
+            // Update averages
+            const avgHrEl = document.getElementById('analyticsAvgHr');
+            const avgSpO2El = document.getElementById('analyticsAvgSpO2');
+            const avgStressEl = document.getElementById('analyticsAvgStress');
+            if (avgHrEl) avgHrEl.textContent = avgHr;
+            if (avgSpO2El) avgSpO2El.textContent = avgSpO2;
+            if (avgStressEl) avgStressEl.textContent = avgStress;
+
+            // Render Chart.js
+            const canvas = document.getElementById('analyticsVitalsChart');
+            if (canvas && window.Chart) {
+                if (vitalsAnalyticsChartInstance) {
+                    vitalsAnalyticsChartInstance.destroy();
+                }
+
+                const ctx = canvas.getContext('2d');
+                vitalsAnalyticsChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Heart Rate (bpm)',
+                                data: hrData,
+                                borderColor: '#EF4444',
+                                backgroundColor: 'rgba(239, 68, 68, 0.08)',
+                                borderWidth: 2.5,
+                                tension: 0.45,
+                                fill: true,
+                                pointBackgroundColor: '#EF4444',
+                                pointBorderColor: '#FFFFFF',
+                                pointBorderWidth: 1.5,
+                                pointRadius: 4.5,
+                                pointHoverRadius: 6
+                            },
+                            {
+                                label: 'SpO2 (%)',
+                                data: spo2Data,
+                                borderColor: '#00D9FF',
+                                backgroundColor: 'rgba(0, 217, 255, 0.08)',
+                                borderWidth: 2.5,
+                                tension: 0.45,
+                                fill: true,
+                                pointBackgroundColor: '#00D9FF',
+                                pointBorderColor: '#FFFFFF',
+                                pointBorderWidth: 1.5,
+                                pointRadius: 4.5,
+                                pointHoverRadius: 6
+                            },
+                            {
+                                label: 'Stress Level',
+                                data: stressData,
+                                borderColor: '#10B981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                                borderWidth: 2.5,
+                                tension: 0.45,
+                                fill: true,
+                                pointBackgroundColor: '#10B981',
+                                pointBorderColor: '#FFFFFF',
+                                pointBorderWidth: 1.5,
+                                pointRadius: 4.5,
+                                pointHoverRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(10, 16, 32, 0.95)',
+                                titleColor: '#FFFFFF',
+                                bodyColor: '#CBD5E1',
+                                borderColor: 'rgba(0, 217, 255, 0.35)',
+                                borderWidth: 1,
+                                padding: 10,
+                                displayColors: true,
+                                cornerRadius: 8
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.05)',
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    color: '#94A3B8',
+                                    font: { family: 'Space Grotesk', size: 11 }
+                                }
+                            },
+                            y: {
+                                min: 0,
+                                max: (Array.isArray(hrData) && hrData.some(v => v > 200)) ? Math.ceil(Math.max(...hrData) / 20) * 20 : 200,
+                                ticks: {
+                                    stepSize: 20,
+                                    color: '#94A3B8',
+                                    font: { family: 'Space Grotesk', size: 11 }
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.07)',
+                                    drawBorder: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Populate Weekly Summary
+            const summaryContainer = document.getElementById('analyticsWeeklySummaryContainer');
+            if (summaryContainer) {
+                summaryContainer.innerHTML = `
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; text-align: center;">
+                            <div style="font-size: 11px; color: #94A3B8; text-transform: uppercase; font-weight: 700;">Logged Sessions</div>
+                            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 800; color: #00D9FF; margin-top: 4px;">${totalReadings}</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; text-align: center;">
+                            <div style="font-size: 11px; color: #94A3B8; text-transform: uppercase; font-weight: 700;">Overall Trend</div>
+                            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800; color: #34D399; margin-top: 6px;">● ${trend}</div>
+                        </div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 16px; font-size: 12.5px; color: #CBD5E1; line-height: 1.5;">
+                        <strong style="color:#00D9FF;">Physiological Insights:</strong> Based on your recent telemetry, your SpO2 holds around <strong>${avgSpO2}%</strong> and average resting pulse is <strong>${avgHr} bpm</strong>. Continue daily vitals logging for deep predictive analytics.
+                    </div>
+                `;
+            }
+
+            // Populate Health Goals
+            const goalsContainer = document.getElementById('analyticsHealthGoalsContainer');
+            if (goalsContainer) {
+                const goals = [
+                    'Maintain resting heart rate between 60–100 bpm via daily aerobic pacing',
+                    'Ensure blood oxygen saturation (SpO2) stays consistently above 95%',
+                    'Reduce daily stress scores below 5 with guided meditation or breathing intervals',
+                    'Log vitals at consistent times each morning and evening'
+                ];
+                goalsContainer.innerHTML = goals.map(g => `
+                    <div style="display: flex; align-items: flex-start; gap: 10px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #E2E8F0;">
+                        <span style="color: #34D399; font-weight: 900; margin-top: 1px;">✓</span>
+                        <span>${g}</span>
+                    </div>
+                `).join('');
+            }
+
+            refreshIcons();
+        }
+
+        // ========================================================
+        // WELLNESS HUB & RECOMMENDATIONS CONTROLLER
+        // ========================================================
+
+        async function loadUserWellnessRecommendations() {
+            let hr = 79, spo2 = 90, stress = 8;
+            try {
+                const res = await fetch('/api/vitals', { credentials: 'include' });
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    hr = data[0].heartRate;
+                    spo2 = data[0].spo2;
+                    stress = data[0].stressLevel;
+                }
+            } catch (e) { console.error("Wellness vitals fetch:", e); }
+
+            // 1. Diet Recommendations
+            const dietContainer = document.getElementById('dietRecommendationsList');
+            if (dietContainer) {
+                const dietItems = [
+                    {
+                        icon: '🍵',
+                        title: currentLang === 'te' ? 'ఒత్తిడి తగ్గించే ఆహారాలు' : (currentLang === 'hi' ? 'तनाव कम करने वाले खाद्य पदार्थ' : 'Stress-Reducing Foods'),
+                        desc: currentLang === 'te' ? 'గ్రీన్ టీ, డార్క్ చాక్లెట్ మరియు మెగ్నీషియం సమృద్ధిగా ఉండే ఆహారాలను తీసుకోండి' : (currentLang === 'hi' ? 'ग्रीन टी, डार्क चॉकलेट और मैग्नीशियम से भरपूर खाद्य पदार्थ लें' : 'Try green tea, dark chocolate, and foods rich in magnesium'),
+                        borderColor: '#10B981'
+                    },
+                    {
+                        icon: '💧',
+                        title: currentLang === 'te' ? 'హైడ్రేటెడ్ గా ఉండండి' : (currentLang === 'hi' ? 'हाइड्रेटेड रहें' : 'Stay Hydrated'),
+                        desc: currentLang === 'te' ? 'సరైన ఆరోగ్యం కోసం రోజూ 8-10 గ్లాసుల నీరు త్రాగండి' : (currentLang === 'hi' ? 'इष्टतम स्वास्थ्य के लिए प्रतिदिन 8-10 गिलास पानी पिएं' : 'Drink 8-10 glasses of water daily for optimal health'),
+                        borderColor: '#00D9FF'
+                    }
+                ];
+
+                if (spo2 < 95) {
+                    dietItems.push({
+                        icon: '🫁',
+                        title: currentLang === 'te' ? 'రక్త ప్రసరణ ఆహారాలు' : (currentLang === 'hi' ? 'रक्त परिसंचरण खाद्य पदार्थ' : 'Oxygen-Boosting Nutrients'),
+                        desc: currentLang === 'te' ? 'పాలకూర, దానిమ్మ మరియు బీట్‌రూట్ రక్తంలో ఆక్సిజన్ రవాణాకు సహాయపడతాయి' : (currentLang === 'hi' ? 'पालक, अनार और चुकंदर रक्त में ऑक्सीजन परिसंचरण को बेहतर बनाते हैं' : 'Spinach, pomegranate, and beetroot promote healthy hemoglobin and oxygen flow'),
+                        borderColor: '#10B981'
+                    });
+                }
+
+                dietContainer.innerHTML = dietItems.map(item => `
+                    <div class="vital-tip-card" style="border-left-color: ${item.borderColor}; margin-bottom: 0;">
+                        <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; color: ${item.borderColor}; margin-bottom: 5px;">
+                            <span style="font-size: 18px;">${item.icon}</span> <span>${item.title}</span>
+                        </div>
+                        <div style="font-size: 13px; color: #CBD5E1; line-height: 1.5;">${item.desc}</div>
+                    </div>
+                `).join('');
+            }
+
+            // 2. Exercise Suggestions
+            const exerciseContainer = document.getElementById('exerciseSuggestionsList');
+            if (exerciseContainer) {
+                const exerciseItems = [
+                    {
+                        icon: '🧘',
+                        title: currentLang === 'te' ? 'యోగా & ధ్యానం' : (currentLang === 'hi' ? 'योग और ध्यान' : 'Yoga & Meditation'),
+                        desc: currentLang === 'te' ? '15-20 నిమిషాల యోగా ఒత్తిడి స్థాయిలను గణనీయంగా తగ్గిస్తుంది' : (currentLang === 'hi' ? '15-20 मिनट का योग तनाव के स्तर को काफी कम कर सकता है' : '15-20 minutes of yoga can significantly reduce stress levels'),
+                        borderColor: '#10B981'
+                    },
+                    {
+                        icon: '🚶',
+                        title: currentLang === 'te' ? 'రోజువారీ నడక' : (currentLang === 'hi' ? 'दैनिक पैदल चलना' : 'Daily Walking'),
+                        desc: currentLang === 'te' ? '30 నిమిషాల చురుకైన నడక గుండె ఆరోగ్యాన్ని మెరుగుపరుస్తుంది' : (currentLang === 'hi' ? '30 मिनट की तेज चाल हृदय स्वास्थ्य में सुधार करती है' : '30 minutes of brisk walking improves cardiovascular health'),
+                        borderColor: '#10B981'
+                    },
+                    {
+                        icon: '🏃',
+                        title: currentLang === 'te' ? 'కార్డియో వ్యాయామం' : (currentLang === 'hi' ? 'कार्डियो व्यायाम' : 'Cardio Exercise'),
+                        desc: hr > 100 
+                            ? (currentLang === 'te' ? 'మీ పల్స్ ఎక్కువగా ఉంది; తేలికపాటి స్ట్రెచింగ్ మరియు విశ్రాంతిపై దృష్టి పెట్టండి' : (currentLang === 'hi' ? 'आपकी पल्स अधिक है; हल्के खिंचाव और आराम पर ध्यान दें' : 'Your heart rate is elevated; focus on gentle pacing and deep breathing'))
+                            : (currentLang === 'te' ? 'మీ హృదయ స్పందన మీరు మితమైన కార్డియో వ్యాయామాలను నిర్వహించగలరని సూచిస్తుంది' : (currentLang === 'hi' ? 'आपकी हृदय गति दर्शाती है कि आप मध्यम कार्डियो व्यायाम कर सकते हैं' : 'Your heart rate suggests you can handle moderate cardio exercises')),
+                        borderColor: '#10B981'
+                    }
+                ];
+
+                exerciseContainer.innerHTML = exerciseItems.map(item => `
+                    <div class="vital-tip-card" style="border-left-color: ${item.borderColor}; margin-bottom: 0;">
+                        <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; color: ${item.borderColor}; margin-bottom: 5px;">
+                            <span style="font-size: 18px;">${item.icon}</span> <span>${item.title}</span>
+                        </div>
+                        <div style="font-size: 13px; color: #CBD5E1; line-height: 1.5;">${item.desc}</div>
+                    </div>
+                `).join('');
+            }
+
+            // 3. Lifestyle Tips
+            const lifestyleContainer = document.getElementById('lifestyleTipsList');
+            if (lifestyleContainer) {
+                const lifestyleItems = [
+                    {
+                        icon: '😴',
+                        title: currentLang === 'te' ? 'మంచి నిద్ర' : (currentLang === 'hi' ? 'बेहतर नींद' : 'Better Sleep'),
+                        desc: currentLang === 'te' ? 'ఒత్తిడిని తగ్గించడానికి 7-8 గంటల నాణ్యమైన నిద్రను లక్ష్యంగా పెట్టుకోండి' : (currentLang === 'hi' ? 'तनाव कम करने के लिए 7-8 घंटे की गुणवत्तापूर्ण नींद का लक्ष्य रखें' : 'Aim for 7-8 hours of quality sleep to reduce stress'),
+                        borderColor: '#10B981'
+                    },
+                    {
+                        icon: '📱',
+                        title: currentLang === 'te' ? 'డిజిటల్ డిటాక్స్' : (currentLang === 'hi' ? 'डिजिटल डिटॉक्स' : 'Digital Detox'),
+                        desc: currentLang === 'te' ? 'మంచి నిద్ర కోసం నిద్రవేళకు ముందు స్క్రీన్ సమయాన్ని పరిమితం చేయండి' : (currentLang === 'hi' ? 'बेहतर नींद के लिए सोने से पहले स्क्रीन का समय सीमित करें' : 'Limit screen time before bed for better sleep quality'),
+                        borderColor: '#10B981'
+                    },
+                    {
+                        icon: '🌳',
+                        title: currentLang === 'te' ? 'ప్రకృతి సమయం' : (currentLang === 'hi' ? 'प्रकृति का समय' : 'Nature Time'),
+                        desc: currentLang === 'te' ? 'మానసిక ఆరోగ్యాన్ని పెంచడానికి ప్రతిరోజూ 20 నిమిషాలు ఆరుబయట గడపండి' : (currentLang === 'hi' ? 'मानसिक स्वास्थ्य को बढ़ावा देने के लिए प्रतिदिन 20 मिनट बाहर बिताएं' : 'Spend 20 minutes outdoors daily to boost mental health'),
+                        borderColor: '#10B981'
+                    }
+                ];
+
+                lifestyleContainer.innerHTML = lifestyleItems.map(item => `
+                    <div class="vital-tip-card" style="border-left-color: ${item.borderColor}; margin-bottom: 0;">
+                        <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; color: ${item.borderColor}; margin-bottom: 5px;">
+                            <span style="font-size: 18px;">${item.icon}</span> <span>${item.title}</span>
+                        </div>
+                        <div style="font-size: 13px; color: #CBD5E1; line-height: 1.5;">${item.desc}</div>
+                    </div>
+                `).join('');
+            }
+
+            refreshIcons();
+        }
+
+        function calculateHealthScore(hr, spo2, stress) {
+            let score = 10;
+            if (hr < 60 || hr > 100) score -= 1;
+            if (spo2 < 95) score -= 2;
+            if (spo2 < 90) score -= 2;
+            if (stress >= 7) score -= 2;
+            else if (stress >= 5) score -= 1;
+            return Math.max(1, score);
+        }
+
+        function renderVitalsTips(heartRate, spo2, stressLevel) {
+            const container = document.getElementById('vitalsTipsContainer');
+            if (!container) return;
+
+            const tips = [];
+
+            // 1. Oxygen evaluation
+            if (spo2 < 95) {
+                tips.push({
+                    icon: '🫁',
+                    title: currentLang === 'te' ? 'తక్కువ ఆక్సిజన్ స్థాయి' : (currentLang === 'hi' ? 'कम ऑक्सीजन स्तर' : 'Low Oxygen Level'),
+                    desc: currentLang === 'te' ? 'నెమ్మదిగా, లోతైన శ్వాస తీసుకోండి మరియు వైద్యుడిని సంప్రదించండి' : (currentLang === 'hi' ? 'धीमी, गहरी सांस लें और डॉक्टर से परामर्श करें' : 'Take slow, deep breaths and consult a doctor'),
+                    borderColor: '#10B981'
+                });
+            }
+
+            // 2. Stress evaluation
+            if (stressLevel >= 7) {
+                tips.push({
+                    icon: '😌',
+                    title: currentLang === 'te' ? 'అధిక ఒత్తిడి గుర్తించబడింది' : (currentLang === 'hi' ? 'उच्च तनाव का पता चला' : 'High Stress Detected'),
+                    desc: currentLang === 'te' ? 'ధ్యానం సాధన చేయండి లేదా కాసేపు నడవండి' : (currentLang === 'hi' ? 'ध्यान का अभ्यास करें या छोटी सैर करें' : 'Practice meditation or take a short walk'),
+                    borderColor: '#10B981'
+                });
+            }
+
+            // 3. Heart Rate evaluation
+            if (heartRate > 100) {
+                tips.push({
+                    icon: '❤️',
+                    title: currentLang === 'te' ? 'హృదయ స్పందన పెరిగింది' : (currentLang === 'hi' ? 'हृदय गति बढ़ गई है' : 'Elevated Heart Rate'),
+                    desc: currentLang === 'te' ? 'ప్రశాంతంగా విశ్రాంతి తీసుకోండి, నీరు త్రాగండి మరియు మీ పల్స్ పర్యవేక్షించండి' : (currentLang === 'hi' ? 'आराम से बैठें, पानी पिएं और अपनी पल्स पर नज़र रखें' : 'Rest comfortably, drink cold water, and monitor your pulse.'),
+                    borderColor: '#F59E0B'
+                });
+            } else if (heartRate < 60) {
+                tips.push({
+                    icon: '❤️',
+                    title: currentLang === 'te' ? 'తక్కువ హృదయ స్పందన' : (currentLang === 'hi' ? 'कम हृदय गति' : 'Low Heart Rate Detected'),
+                    desc: currentLang === 'te' ? 'తగినంత విశ్రాంతి తీసుకోండి. మైకం వస్తే వెంటనే వైద్యుడిని సంప్రదించండి' : (currentLang === 'hi' ? 'पर्याप्त आराम करें। यदि चक्कर आए तो तुरंत डॉक्टर से परामर्श लें' : 'Ensure proper hydration and consult a physician if feeling dizzy.'),
+                    borderColor: '#38BDF8'
+                });
+            }
+
+            // 4. Default optimal tip if vitals are healthy
+            if (tips.length === 0) {
+                tips.push({
+                    icon: '🌟',
+                    title: currentLang === 'te' ? 'ఆరోగ్య పారామితులు అనుకూలంగా ఉన్నాయి' : (currentLang === 'hi' ? 'स्वास्थ्य पैरामीटर अनुकूल हैं' : 'Optimal Health Detected'),
+                    desc: currentLang === 'te' ? 'అద్భుతం! మీ పల్స్ మరియు ఆక్సిజన్ సాధారణ పరిధిలో ఉన్నాయి. రోజువారీ వ్యాయామం కొనసాగించండి.' : (currentLang === 'hi' ? 'शानदार! आपके वाइटल्स सामान्य और स्वस्थ सीमा में हैं। नियमित व्यायाम जारी रखें।' : 'Great job! Your vitals are within normal, healthy parameters. Stay active and hydrated.'),
+                    borderColor: '#10B981'
+                });
+            }
+
+            // Always add general hydration / wellness tip
+            tips.push({
+                icon: '💧',
+                title: currentLang === 'te' ? 'హైడ్రేషన్ సూచన' : (currentLang === 'hi' ? 'हाइड्रेशन सुझाव' : 'Hydration & Daily Vitals'),
+                desc: currentLang === 'te' ? 'ఆక్సిజన్ ప్రసరణ మెరుగుపరచడానికి రోజుకు 2-3 లీటర్ల స్వచ్ఛమైన నీరు త్రాగండి.' : (currentLang === 'hi' ? 'ऑक्सीजन परिसंचरण को बेहतर बनाने के लिए दिन में 2-3 लीटर पानी पिएं।' : 'Drink 2-3 liters of water throughout the day to support blood oxygenation.'),
+                borderColor: '#00D9FF'
+            });
+
+            container.innerHTML = tips.map(t => `
+                <div class="vital-tip-card" style="border-left-color: ${t.borderColor};">
+                    <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: ${t.borderColor}; margin-bottom: 6px;">
+                        <span>${t.icon}</span> <span>${t.title}</span>
+                    </div>
+                    <div style="font-size: 13px; color: #CBD5E1; line-height: 1.5;">${t.desc}</div>
+                </div>
+            `).join('');
+            refreshIcons();
+        }
+
+        async function loadUserVitalsDashboard() {
+            try {
+                const res = await fetch('/api/vitals', { credentials: 'include' });
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    const latest = data[0];
+                    const hr = latest.heartRate;
+                    const spo2 = latest.spo2;
+                    const stress = latest.stressLevel;
+                    const score = calculateHealthScore(hr, spo2, stress);
+
+                    const hrEl = document.getElementById('vitalHeartRateVal');
+                    const spo2El = document.getElementById('vitalSpO2Val');
+                    const stressEl = document.getElementById('vitalStressLevelVal');
+                    const scoreEl = document.getElementById('vitalHealthScoreVal');
+
+                    if (hrEl) hrEl.textContent = hr;
+                    if (spo2El) spo2El.textContent = spo2;
+                    if (stressEl) stressEl.textContent = stress;
+                    if (scoreEl) scoreEl.textContent = score;
+
+                    // Pre-fill inputs with latest recorded values
+                    const inHr = document.getElementById('inputHeartRate');
+                    const inSpO2 = document.getElementById('inputSpO2');
+                    const inStress = document.getElementById('inputStressLevel');
+                    if (inHr && !inHr.value) inHr.value = hr;
+                    if (inSpO2 && !inSpO2.value) inSpO2.value = spo2;
+                    if (inStress && !inStress.value) inStress.value = stress;
+
+                    renderVitalsTips(hr, spo2, stress);
+                } else {
+                    // Default values matching reference screenshot
+                    const hrEl = document.getElementById('vitalHeartRateVal');
+                    const spo2El = document.getElementById('vitalSpO2Val');
+                    const stressEl = document.getElementById('vitalStressLevelVal');
+                    const scoreEl = document.getElementById('vitalHealthScoreVal');
+                    if (hrEl) hrEl.textContent = '79';
+                    if (spo2El) spo2El.textContent = '90';
+                    if (stressEl) stressEl.textContent = '8';
+                    if (scoreEl) scoreEl.textContent = '10';
+
+                    const inHr = document.getElementById('inputHeartRate');
+                    const inSpO2 = document.getElementById('inputSpO2');
+                    const inStress = document.getElementById('inputStressLevel');
+                    if (inHr && !inHr.value) inHr.value = '79';
+                    if (inSpO2 && !inSpO2.value) inSpO2.value = '90';
+                    if (inStress && !inStress.value) inStress.value = '8';
+
+                    renderVitalsTips(79, 90, 8);
+                }
+            } catch (err) {
+                console.error("loadUserVitalsDashboard error:", err);
+                renderVitalsTips(79, 90, 8);
+            }
+        }
+
+        async function handleLogVitalsSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnLogVitals');
+            const hr = parseInt(document.getElementById('inputHeartRate').value);
+            const spo2 = parseInt(document.getElementById('inputSpO2').value);
+            const stress = parseInt(document.getElementById('inputStressLevel').value);
+
+            if (isNaN(hr) || isNaN(spo2) || isNaN(stress)) {
+                alert('Please enter valid numerical readings.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span> <span>Logging...</span>';
+
+            try {
+                const res = await fetch('/api/vitals', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        heartRate: hr,
+                        spo2: spo2,
+                        stressLevel: stress
+                    })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    const score = calculateHealthScore(hr, spo2, stress);
+                    document.getElementById('vitalHeartRateVal').textContent = hr;
+                    document.getElementById('vitalSpO2Val').textContent = spo2;
+                    document.getElementById('vitalStressLevelVal').textContent = stress;
+                    document.getElementById('vitalHealthScoreVal').textContent = score;
+
+                    renderVitalsTips(hr, spo2, stress);
+
+                    // Show visual confirmation on button
+                    btn.innerHTML = '<i data-lucide="check-circle" class="icon-sm"></i> <span>Saved Successfully!</span>';
+                    refreshIcons();
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i data-lucide="check-circle" class="icon-sm"></i> <span data-i18n="btn_log_vitals">Log Vitals</span>';
+                        refreshIcons();
+                    }, 1800);
+                } else {
+                    alert(result.message || 'Failed to record vitals');
+                    btn.disabled = false;
+                    btn.innerHTML = '<span>✓</span> <span data-i18n="btn_log_vitals">Log Vitals</span>';
+                }
+            } catch (err) {
+                console.error("handleLogVitalsSubmit error:", err);
+                alert("Failed to connect to server to log vitals");
+                btn.disabled = false;
+                btn.innerHTML = '<span>✓</span> <span data-i18n="btn_log_vitals">Log Vitals</span>';
+            }
         }
 
         // Configure Navbar for Specific Role in Active Language
@@ -4238,26 +4984,53 @@
             const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
 
             // Find current active section
-            const activeSec = document.querySelector('.section-view.active')?.id || (role === 'patient' ? 'user-home' : (role === 'hospital_admin' ? 'admin-live-token' : 'super-admin-requests'));
+            const activeSec = document.querySelector('.section-view.active')?.id || (role === 'patient' ? 'user-dashboard' : (role === 'hospital_admin' ? 'admin-live-token' : 'super-admin-requests'));
 
             const pBtn = document.getElementById('navSeparateProfileBtn');
+            const heroBtnWrap = document.getElementById('heroActionBtnWrap');
+            const pdfBtn = document.getElementById('navDownloadPdfBtn');
 
             if (role === 'patient') {
                 if (pBtn) pBtn.style.display = 'inline-flex';
+                if (pdfBtn) pdfBtn.style.display = 'inline-flex';
+                if (heroBtnWrap) {
+                    heroBtnWrap.style.display = 'flex';
+                    heroBtnWrap.innerHTML = `
+                        <button class="liquid-center-btn" id="heroPrescriptionBtn" onclick="showSection('user-prescription')"
+                            style="min-width: 160px; height: 46px; font-size: 14px;">
+                            <span data-i18n="nav_prescription">${dict.nav_prescription || 'View Prescriptions ➔'}</span>
+                        </button>
+                        <button class="liquid-center-btn" onclick="showSection('user-rag')"
+                            style="min-width: 160px; height: 46px; font-size: 14px; border-color: rgba(0,217,255,0.4); background: rgba(0,217,255,0.08);">
+                            <span data-i18n="nav_rag">${dict.nav_rag || 'AI Health Assistant ➔'}</span>
+                        </button>
+                    `;
+                }
                 menu.innerHTML = `
+                    <button class="nav-item ${activeSec === 'user-dashboard' ? 'active' : ''}" onclick="showSection('user-dashboard')"><i data-lucide="layout-dashboard" class="icon-sm"></i> <span>${dict.nav_dashboard || 'Dashboard'}</span></button>
+                    <button class="nav-item ${activeSec === 'user-wellness' ? 'active' : ''}" onclick="showSection('user-wellness')"><i data-lucide="sparkles" class="icon-sm"></i> <span>${dict.nav_wellness || 'Wellness Hub'}</span></button>
+                    <button class="nav-item ${activeSec === 'user-analytics' ? 'active' : ''}" onclick="showSection('user-analytics')"><i data-lucide="line-chart" class="icon-sm"></i> <span>${dict.nav_analytics || 'Analytics'}</span></button>
                     <button class="nav-item ${activeSec === 'user-home' ? 'active' : ''}" onclick="showSection('user-home')"><i data-lucide="home" class="icon-sm"></i> <span>${dict.nav_home}</span></button>
-                    <button class="nav-item ${activeSec === 'user-book-appointment' ? 'active' : ''}" onclick="showSection('user-book-appointment')"><i data-lucide="calendar-plus" class="icon-sm"></i> <span>${dict.nav_book_appointment}</span></button>
                     <button class="nav-item ${activeSec === 'user-nearby-hospitals' ? 'active' : ''}" onclick="showSection('user-nearby-hospitals')"><i data-lucide="map-pin" class="icon-sm"></i> <span>${dict.nav_nearby_hospitals}</span></button>
                     <button class="nav-item ${activeSec === 'user-prescription' ? 'active' : ''}" onclick="showSection('user-prescription')"><i data-lucide="pill" class="icon-sm"></i> <span>${dict.nav_prescription}</span></button>
-                    <button class="nav-item ${activeSec === 'user-adherence' ? 'active' : ''}" onclick="showSection('user-adherence')"><i data-lucide="bar-chart-2" class="icon-sm"></i> <span>${dict.nav_adherence}</span></button>
                     <button class="nav-item ${activeSec === 'user-rag' ? 'active' : ''}" onclick="showSection('user-rag')"><i data-lucide="bot" class="icon-sm"></i> <span>${dict.nav_rag}</span></button>
-                    <button class="nav-item ${activeSec === 'user-abha-schemes' ? 'active' : ''}" onclick="showSection('user-abha-schemes')"><i data-lucide="shield-check" class="icon-sm"></i> <span>${dict.nav_abha_schemes}</span></button>
                 `;
                 showSection(activeSec);
                 setTimeout(checkTimeBasedMedicineAlerts, 500);
             } else if (role === 'hospital_admin') {
                 if (pBtn) pBtn.style.display = 'none';
+                if (pdfBtn) pdfBtn.style.display = 'none';
+                if (heroBtnWrap) {
+                    heroBtnWrap.style.display = 'flex';
+                    heroBtnWrap.innerHTML = `
+                        <button class="liquid-center-btn" onclick="showSection('admin-live-token')"
+                            style="min-width: 160px; height: 46px; font-size: 14px; color: #00D9FF; border-color: #00D9FF;">
+                            <i data-lucide="phone-forwarded" class="icon-xs"></i> <span>Live OPD Telemetry ➔</span>
+                        </button>
+                    `;
+                }
                 menu.innerHTML = `
+                    <button class="nav-item ${activeSec === 'user-home' ? 'active' : ''}" onclick="showSection('user-home')"><i data-lucide="home" class="icon-sm"></i> <span>${dict.nav_home}</span></button>
                     <button class="nav-item ${activeSec === 'admin-live-token' ? 'active' : ''}" onclick="showSection('admin-live-token')"><i data-lucide="phone-forwarded" class="icon-sm"></i> <span>${dict.nav_admin_live_token}</span></button>
                     <button class="nav-item ${activeSec === 'admin-prescription' ? 'active' : ''}" onclick="showSection('admin-prescription')"><i data-lucide="stethoscope" class="icon-sm"></i> <span>${dict.nav_admin_prescription}</span></button>
                     <button class="nav-item ${activeSec === 'admin-doctors' ? 'active' : ''}" onclick="showSection('admin-doctors')"><i data-lucide="users" class="icon-sm"></i> <span>${dict.nav_admin_doctors}</span></button>
@@ -4266,7 +5039,18 @@
                 showSection(activeSec);
             } else if (role === 'super_admin') {
                 if (pBtn) pBtn.style.display = 'none';
+                if (pdfBtn) pdfBtn.style.display = 'none';
+                if (heroBtnWrap) {
+                    heroBtnWrap.style.display = 'flex';
+                    heroBtnWrap.innerHTML = `
+                        <button class="liquid-center-btn" onclick="showSection('super-admin-requests')"
+                            style="min-width: 180px; height: 46px; font-size: 14px; color: #00D9FF; border-color: #00D9FF;">
+                            <i data-lucide="building-2" class="icon-xs"></i> <span>Hospital Requests ➔</span>
+                        </button>
+                    `;
+                }
                 menu.innerHTML = `
+                    <button class="nav-item ${activeSec === 'user-home' ? 'active' : ''}" onclick="showSection('user-home')"><i data-lucide="home" class="icon-sm"></i> <span>${dict.nav_home}</span></button>
                     <button class="nav-item ${activeSec === 'super-admin-requests' ? 'active' : ''}" onclick="showSection('super-admin-requests')"><i data-lucide="building-2" class="icon-sm"></i> <span>${dict.nav_super_admin_requests}</span></button>
                 `;
                 showSection(activeSec);
@@ -5118,6 +5902,7 @@
 
         // User: Adherence & Consistency Box Matrix
         async function loadUserAdherence() {
+            if (!document.getElementById('userAdherenceScore')) return;
             try {
                 const res = await fetch('/api/patient/adherence/weekly', { credentials: 'include' });
                 const data = await res.json();
@@ -6814,10 +7599,7 @@
                                 ` : ''}
 
                                 <div style="display:flex;gap:8px;margin-top:12px;">
-                                    <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}" target="_blank" class="metal-btn" style="padding:7px 12px;font-size:12px;flex:1;"><i data-lucide="navigation" class="icon-xs"></i> ${dict.get_route || 'Route'}</a>
-                                    <button class="metal-btn metal-btn-primary" onclick="quickBookHospitalFromMap(${h.id})" style="padding:7px 14px;font-size:12px;flex:1.2;font-weight:700;">
-                                        <i data-lucide="calendar-plus" class="icon-xs"></i> ${dict.book_appointment || 'Book Appointment'}
-                                    </button>
+                                    <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}" target="_blank" class="metal-btn metal-btn-primary" style="padding:7px 12px;font-size:12px;flex:1;justify-content:center;"><i data-lucide="navigation" class="icon-xs"></i> ${dict.get_route || 'Get Route Directions'}</a>
                                 </div>
                             </div>
                         `;
@@ -7080,7 +7862,10 @@
                 const docId = select ? select.value : 1;
                 if (!docId) return;
 
-                const resQueue = await fetch(`/api/hospital/queue/${docId}`, { credentials: 'include' });
+                const dateInput = document.getElementById('adminQueueDateSelect');
+                const selectedDate = dateInput ? dateInput.value : '2026-10-12';
+
+                const resQueue = await fetch(`/api/hospital/queue/${docId}?date=${selectedDate}`, { credentials: 'include' });
                 const qData = await resQueue.json();
                 if (qData.success) {
                     const q = qData.queue;
@@ -7114,7 +7899,8 @@
                     if (mNextTok) mNextTok.textContent = `#${q.next_token}`;
                     const mNextPat = document.getElementById('adminMetricNextPatient');
                     if (mNextPat) {
-                        const nextP = (q.patients_queue || []).find(p => p.token_number === q.next_token);
+                        const nextP = (q.patients_queue || []).find(p => p.token_number === q.next_token)
+                            || (q.patients_queue || []).find(p => p.token_number > q.current_token && p.queue_status === 'waiting');
                         mNextPat.textContent = nextP ? `${nextP.patient_name} (${nextP.slot_time})` : 'Next patient in line';
                     }
 
@@ -7408,8 +8194,14 @@
         async function callAdminNextToken() {
             const docId = document.getElementById('adminQueueDoctorSelect')?.value;
             if (!docId) return;
+            const selectedDate = document.getElementById('adminQueueDateSelect')?.value || '2026-10-12';
             try {
-                const res = await fetch(`/api/hospital/queue/${docId}/call-next`, { method: 'POST', credentials: 'include' });
+                const res = await fetch(`/api/hospital/queue/${docId}/call-next`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date: selectedDate }),
+                    credentials: 'include'
+                });
                 const data = await res.json();
                 if (data.success) {
                     await loadAdminQueueState(true);
@@ -7426,8 +8218,14 @@
         async function callAdminSpecificToken(tokenNum) {
             const docId = document.getElementById('adminQueueDoctorSelect')?.value;
             if (!docId) return;
+            const selectedDate = document.getElementById('adminQueueDateSelect')?.value || '2026-10-12';
             try {
-                const res = await fetch(`/api/hospital/queue/${docId}/call-token/${tokenNum}`, { method: 'POST', credentials: 'include' });
+                const res = await fetch(`/api/hospital/queue/${docId}/call-token/${tokenNum}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date: selectedDate }),
+                    credentials: 'include'
+                });
                 const data = await res.json();
                 if (data.success) {
                     await loadAdminQueueState(true);
@@ -7444,8 +8242,14 @@
         async function skipAdminToken() {
             const docId = document.getElementById('adminQueueDoctorSelect')?.value;
             if (!docId) return;
+            const selectedDate = document.getElementById('adminQueueDateSelect')?.value || '2026-10-12';
             try {
-                await fetch(`/api/hospital/queue/${docId}/skip`, { method: 'POST', credentials: 'include' });
+                await fetch(`/api/hospital/queue/${docId}/skip`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date: selectedDate }),
+                    credentials: 'include'
+                });
                 loadAdminQueueState(true);
             } catch (e) { 
                 alert("Failed to skip token"); 
@@ -7455,8 +8259,14 @@
         async function completeAdminQueueAppointment(aptId) {
             const docId = document.getElementById('adminQueueDoctorSelect')?.value;
             if (!docId) return;
+            const selectedDate = document.getElementById('adminQueueDateSelect')?.value || '2026-10-12';
             try {
-                const res = await fetch(`/api/hospital/queue/${docId}/complete/${aptId}`, { method: 'POST', credentials: 'include' });
+                const res = await fetch(`/api/hospital/queue/${docId}/complete/${aptId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date: selectedDate }),
+                    credentials: 'include'
+                });
                 const data = await res.json();
                 if (data.success) {
                     loadAdminQueueState(true);
